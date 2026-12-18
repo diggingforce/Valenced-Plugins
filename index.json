@@ -53,6 +53,30 @@
         }
       }
     },
+    "hxraira.pin-plugins": {
+      "name": "Pin Plugins",
+      "description": "Pin plugins to the top of the Valenced plugins list.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "PinIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.pin-plugins@1.0.0.zip",
+          "sha256": "11c901e4baf0223bfc3376f188c8cb91e1c40766bf42eebf6055ef3802803d73",
+          "size": 15889,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hxraira.purge": {
       "name": "Purge",
       "description": "Bulk-deletes your own recent messages with /purge, paced with random delays and cooldowns.",
@@ -311,13 +335,26 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "PhoneCallIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.youbar-voice@1.0.0.zip",
           "sha256": "a41f4248574c80185884b79f9c562a49f9586b7da4e9a654e7b7a18122d54246",
           "size": 16020,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.youbar-voice@1.0.1.zip",
+          "sha256": "7e6d414ad7a444498f018d5a4ad7a0cd646e27593d01398083c8e168e9234a6d",
+          "size": 16009,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
