@@ -180,38 +180,45 @@ function findTargetGroup(root: ReactNode): {
 	}
 
 	for (const group of groups) {
-		const deleteMatch = group.rows.find(({ row }) =>
-			/\bdelete\b/.test(getRowLabel(row)),
+		const copyIdMatch = group.rows.find(({ row }) =>
+			/copy.*id/i.test(getRowLabel(row)),
 		)
-		if (deleteMatch) {
+		if (copyIdMatch) {
 			return {
 				target: group.node,
-				insertIndex: deleteMatch.index,
+				insertIndex: copyIdMatch.index + 1,
 				normalTemplate,
 			}
 		}
 	}
 
 	for (const group of groups) {
-		const reportMatch = group.rows.find(
-			({ row }) =>
-				/\breport\b/.test(getRowLabel(row)) ||
-				row.props.variant === 'danger' ||
-				row.props.variant === 'destructive',
+		const copyLinkMatch = group.rows.find(({ row }) =>
+			/copy.*(link|text)/i.test(getRowLabel(row)),
 		)
-		if (reportMatch) {
+		if (copyLinkMatch) {
 			return {
 				target: group.node,
-				insertIndex: reportMatch.index,
+				insertIndex: group.children.length,
 				normalTemplate,
 			}
 		}
 	}
 
-	const last = groups[groups.length - 1]
+	const nonDangerGroups = groups.filter(
+		group =>
+			!group.rows.every(
+				({ row }) =>
+					row.props.variant === 'danger' ||
+					row.props.variant === 'destructive' ||
+					/\b(delete|report)\b/.test(getRowLabel(row)),
+			),
+	)
+	const fallback =
+		nonDangerGroups[nonDangerGroups.length - 1] ?? groups[groups.length - 1]
 	return {
-		target: last.node,
-		insertIndex: last.children.length,
+		target: fallback.node,
+		insertIndex: fallback.children.length,
 		normalTemplate,
 	}
 }

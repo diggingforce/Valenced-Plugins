@@ -16,7 +16,8 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 | -------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Split Large Messages | `hxraira.split-large-messages` | Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact. |
 | FixEmbeds            | `hxraira.fix-embeds`           | Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to embed-friendly domains on send.    |
-| View Raw             | `hxraira.view-raw`             | Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.                        |
+| View Raw              | `hxraira.view-raw`              | Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.                              |
+| Relationship Notifier | `hxraira.relationship-notifier` | Notifies you and keeps a local log when someone unfriends you, removes you from a server, or leaves a group DM.       |
 
 ## Build from source
 

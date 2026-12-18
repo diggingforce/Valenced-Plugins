@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hxraira.relationship-notifier",
+	"name": "Relationship Notifier",
+	"description": "Notifies you and keeps a local log when someone unfriends you, removes you from a server, or leaves a group DM.",
+	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+	"version": "1.0.0",
+	"icon": "BellIcon",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
