@@ -59,13 +59,26 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "TrashIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.purge@1.0.0.zip",
           "sha256": "8b6109ee769668782866e60aae5cc787efb72341bd37324cb8dde4b68102228a",
           "size": 17478,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.purge@1.0.1.zip",
+          "sha256": "8d81c869ec2b1bf28cae8fc8ab72b16d560ae1d53e5327f3a395b0fa6c6c3f9e",
+          "size": 17673,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -133,7 +146,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "ChatDotsIcon",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.0.3"
       },
       "versions": {
         "1.0.0": {
@@ -166,6 +179,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.2.zip",
           "sha256": "4dfbd75b8631d4870da5f501026936f284a653a590d6cbdd71da877fa7dda463",
           "size": 15602,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.3": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.3.zip",
+          "sha256": "daf785535b010937d91da6cd2b4faba23bcd97a3a787cbe7d8e6a30f8bac2723",
+          "size": 15940,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
