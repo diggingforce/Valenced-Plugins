@@ -1,0 +1,86 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [
+							{
+								"type": false
+							}
+						]
+					}
+				}
+			}
+		},
+		"enabled": true
+	},
+	"files": {
+		"includes": [
+			"**/*.js",
+			"**/*.json",
+			"**/*.ts",
+			"**/*.tsx",
+			"**/*.jsx",
+			"**/*.mjs",
+			"**/*.mts"
+		],
+		"ignoreUnknown": true
+	},
+	"javascript": {
+		"formatter": {
+			"arrowParentheses": "asNeeded",
+			"enabled": true,
+			"quoteProperties": "asNeeded",
+			"quoteStyle": "single",
+			"semicolons": "asNeeded",
+			"trailingCommas": "all"
+		},
+		"globals": ["plugin", "valenced"]
+	},
+	"json": {
+		"parser": {
+			"allowComments": true,
+			"allowTrailingCommas": true
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"a11y": {
+				"useKeyWithClickEvents": "off"
+			},
+			"complexity": {
+				"noCommaOperator": "off"
+			},
+			"performance": {
+				"noDelete": "warn"
+			},
+			"style": {
+				"noNonNullAssertion": "off",
+				"useImportType": {
+					"level": "warn",
+					"options": {
+						"style": "separatedType"
+					}
+				},
+				"useNodejsImportProtocol": "off",
+				"useTemplate": "warn"
+			},
+			"suspicious": {
+				"noAssignInExpressions": "off",
+				"noConfusingVoidType": "off",
+				"noExplicitAny": "off",
+				"useIterableCallbackReturn": "off"
+			}
+		}
+	},
+	"vcs": {
+		"clientKind": "git",
+		"enabled": true,
+		"useIgnoreFile": true
+	}
+}

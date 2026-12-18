@@ -1,0 +1,8 @@
+node_modules/
+build/
+plugins/*/build/
+published/
+releases.json
+plan.tsv
+.DS_Store
+*.log
