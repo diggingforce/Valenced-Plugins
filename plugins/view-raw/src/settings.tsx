@@ -31,7 +31,7 @@ export default function SettingsComponent({
 				<Stack spacing={20}>
 					<TableRowGroup title="General" hasIcons>
 						<TableSwitchRow
-							icon={<TableRowAssetIcon name="TextIcon" />}
+							icon={<TableRowAssetIcon name="EyeIcon" />}
 							label="Enable View Raw"
 							subLabel="Add a View Raw option to the message long-press menu."
 							value={settings.enabled}

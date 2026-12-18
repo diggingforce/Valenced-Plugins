@@ -22,6 +22,7 @@ interface ActionRowProps {
 	key?: string
 	label?: string
 	message?: string
+	variant?: string
 	onPress?: () => void
 	onPressRow?: () => void
 	icon?: ReactElement
@@ -64,6 +65,10 @@ function isActionRow(node: unknown): node is ReactElement<ActionRowProps> {
 	return hasLabel && hasPress
 }
 
+function getRowLabel(node: ReactElement<ActionRowProps>): string {
+	return (node.props.label ?? node.props.message ?? '').toLowerCase()
+}
+
 function treeHasViewRaw(node: unknown): boolean {
 	if (!node) return false
 	if (Array.isArray(node)) return node.some(treeHasViewRaw)
@@ -77,7 +82,12 @@ function buildRow(
 	template: ReactElement<ActionRowProps>,
 	onPress: () => void,
 ): ReactElement {
-	const iconComp = lookupGeneratedIconComponent('TextIcon', 'PaperPlusIcon')
+	const iconComp = lookupGeneratedIconComponent(
+		'EyeIcon',
+		'CopyIcon',
+		'FileIcon',
+		'ChatIcon',
+	)
 	let icon: ReactElement | undefined
 
 	if (isValidElement(template.props.icon) && iconComp) {
@@ -101,6 +111,8 @@ function buildRow(
 			)?.Icon
 		if (RowIcon && iconComp) {
 			icon = createElement(RowIcon, { IconComponent: iconComp })
+		} else if (isValidElement(template.props.icon)) {
+			icon = template.props.icon
 		}
 	}
 
@@ -121,21 +133,112 @@ function buildRow(
 	return createElement(template.type as ComponentType<ActionRowProps>, rowProps)
 }
 
+function findTargetGroup(root: ReactNode): {
+	target: ReactElement<ActionRowProps> | null
+	insertIndex: number
+	normalTemplate: ReactElement<ActionRowProps> | null
+} {
+	const groups: Array<{
+		node: ReactElement<ActionRowProps>
+		children: ReactNode[]
+		rows: Array<{ index: number; row: ReactElement<ActionRowProps> }>
+	}> = []
+
+	const collect = (node: ReactNode): void => {
+		if (!isValidElement<ActionRowProps>(node)) return
+		const children = Children.toArray(node.props.children)
+		const rows: Array<{ index: number; row: ReactElement<ActionRowProps> }> = []
+		for (let i = 0; i < children.length; i++) {
+			const child = children[i]
+			if (isActionRow(child)) rows.push({ index: i, row: child })
+		}
+		if (rows.length > 0) {
+			groups.push({ node, children, rows })
+		} else if (node.props.children !== undefined) {
+			Children.forEach(node.props.children, collect)
+		}
+	}
+
+	collect(root)
+	if (groups.length === 0) {
+		return { target: null, insertIndex: -1, normalTemplate: null }
+	}
+
+	let normalTemplate: ReactElement<ActionRowProps> | null = null
+	for (const group of groups) {
+		for (const { row } of group.rows) {
+			const isDanger =
+				row.props.variant === 'danger' ||
+				row.props.variant === 'destructive' ||
+				/\b(delete|report)\b/.test(getRowLabel(row))
+			if (!isDanger && isValidElement(row.props.icon)) {
+				normalTemplate = row
+				break
+			}
+		}
+		if (normalTemplate) break
+	}
+
+	for (const group of groups) {
+		const deleteMatch = group.rows.find(({ row }) =>
+			/\bdelete\b/.test(getRowLabel(row)),
+		)
+		if (deleteMatch) {
+			return {
+				target: group.node,
+				insertIndex: deleteMatch.index,
+				normalTemplate,
+			}
+		}
+	}
+
+	for (const group of groups) {
+		const reportMatch = group.rows.find(
+			({ row }) =>
+				/\breport\b/.test(getRowLabel(row)) ||
+				row.props.variant === 'danger' ||
+				row.props.variant === 'destructive',
+		)
+		if (reportMatch) {
+			return {
+				target: group.node,
+				insertIndex: reportMatch.index,
+				normalTemplate,
+			}
+		}
+	}
+
+	const last = groups[groups.length - 1]
+	return {
+		target: last.node,
+		insertIndex: last.children.length,
+		normalTemplate,
+	}
+}
+
 function injectIntoTree(root: ReactNode, onPress: () => void): ReactNode {
 	if (treeHasViewRaw(root)) return root
-	let inserted = false
+
+	const { target, insertIndex, normalTemplate } = findTargetGroup(root)
+	if (!target) return root
 
 	const visit = (node: ReactNode): ReactNode => {
 		if (!isValidElement<ActionRowProps>(node)) return node
-		const children = Children.toArray(node.props.children)
 
-		if (!inserted && children.some(isActionRow)) {
-			const template = children.find(isActionRow)
-			if (template) {
-				inserted = true
-				const row = buildRow(template, onPress)
-				return cloneElement(node, {}, ...children, row)
-			}
+		if (node === target) {
+			const children = Children.toArray(node.props.children)
+			const template =
+				normalTemplate ??
+				children.find(
+					child => isActionRow(child) && isValidElement(child.props.icon),
+				) ??
+				children.find(isActionRow)
+			if (!template || !isActionRow(template)) return node
+
+			const row = buildRow(template, onPress)
+			const nextChildren = [...children]
+			nextChildren.splice(insertIndex, 0, row)
+			return cloneElement(node, {}, ...nextChildren)
 		}
 
 		if (node.props.children === undefined) return node

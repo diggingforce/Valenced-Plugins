@@ -2,14 +2,22 @@ import {
 	AlertActionCreators,
 	ToastActionCreators,
 } from '@valenced/discord/actions'
+import { Tokens } from '@valenced/discord/common/tokens'
 import { Design } from '@valenced/discord/design'
+import { Stores } from '@valenced/discord/flux'
 import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { useMemo, useState } from 'react'
-import { Platform, ScrollView, StyleSheet, View } from 'react-native'
+import {
+	Platform,
+	Text as RNText,
+	ScrollView,
+	StyleSheet,
+	View,
+} from 'react-native'
 import { formatMessageDetails, formatMessageJson } from '../format'
 import type { DiscordMessageLike, RawTab, Settings } from '../types'
 
-const { AlertActionButton, AlertModal, Button, Text } = Design
+const { AlertActionButton, AlertModal, Button } = Design
 
 const MODAL_KEY = 'hxraira-view-raw-modal'
 
@@ -20,6 +28,68 @@ interface RawModalProps {
 	settings: Settings
 }
 
+interface ThemeStoreLike {
+	theme?: string
+	getState?: () => { theme?: string }
+}
+
+function getThemeColors() {
+	let theme = 'dark'
+	try {
+		const store = Stores.ThemeStore as ThemeStoreLike | undefined
+		theme = store?.getState?.()?.theme || store?.theme || 'dark'
+	} catch {}
+
+	const isDark = theme.toLowerCase() !== 'light'
+	const tokenModule = Tokens?.default
+	const colors = tokenModule?.colors as Record<string, unknown> | undefined
+	const resolver = tokenModule?.internal?.resolveSemanticColor as
+		| ((t: string, c: unknown) => string | undefined)
+		| undefined
+
+	const resolve = (keys: string[], fallback: string): string => {
+		if (colors && typeof resolver === 'function') {
+			for (const key of keys) {
+				if (!colors[key]) continue
+				try {
+					const val = resolver(theme, colors[key])
+					if (typeof val === 'string' && val) return val
+				} catch {}
+			}
+		}
+		return fallback
+	}
+
+	return {
+		text: resolve(
+			[
+				'TEXT_DEFAULT',
+				'TEXT_NORMAL',
+				'TEXT_STRONG',
+				'INTERACTIVE_TEXT_DEFAULT',
+			],
+			isDark ? '#f2f3f5' : '#313338',
+		),
+		muted: resolve(
+			['TEXT_MUTED', 'TEXT_SUBTLE', 'HEADER_SECONDARY'],
+			isDark ? '#949ba4' : '#5c5f66',
+		),
+		boxBg: resolve(
+			[
+				'BACKGROUND_BASE_LOWEST',
+				'BACKGROUND_TERTIARY',
+				'BG_BASE_TERTIARY',
+				'BACKGROUND_SECONDARY',
+			],
+			isDark ? '#111214' : '#f2f3f5',
+		),
+		border: resolve(
+			['BORDER_SUBTLE', 'BORDER_MUTED', 'BACKGROUND_MODIFIER_ACCENT'],
+			isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)',
+		),
+	}
+}
+
 const styles = StyleSheet.create({
 	tabRow: {
 		flexDirection: 'row',
@@ -28,14 +98,14 @@ const styles = StyleSheet.create({
 	},
 	box: {
 		maxHeight: 320,
-		borderRadius: 8,
-		padding: 10,
-		backgroundColor: 'rgba(0, 0, 0, 0.25)',
+		borderRadius: 10,
+		borderWidth: 1,
+		padding: 12,
 	},
 	codeText: {
 		fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }),
 		fontSize: 12,
-		lineHeight: 17,
+		lineHeight: 18,
 	},
 })
 
@@ -52,6 +122,7 @@ function RawModalContent({
 	settings,
 }: RawModalProps) {
 	const [tab, setTab] = useState<RawTab>(settings.defaultTab)
+	const colors = useMemo(() => getThemeColors(), [])
 
 	const rawContent = message.content ?? ''
 	const detailsText = useMemo(
@@ -63,6 +134,7 @@ function RawModalContent({
 		[message, settings.compactJson],
 	)
 
+	const isEmptyContent = tab === 'content' && !rawContent
 	const activeText =
 		tab === 'content'
 			? rawContent || '(empty message content)'
@@ -120,15 +192,25 @@ function RawModalContent({
 						/>
 					</View>
 
-					<ScrollView style={styles.box} nestedScrollEnabled>
-						<Text
-							variant="body-sm/normal"
-							color="text-normal"
+					<ScrollView
+						style={[
+							styles.box,
+							{
+								backgroundColor: colors.boxBg,
+								borderColor: colors.border,
+							},
+						]}
+						nestedScrollEnabled
+					>
+						<RNText
 							selectable
-							style={styles.codeText}
+							style={[
+								styles.codeText,
+								{ color: isEmptyContent ? colors.muted : colors.text },
+							]}
 						>
 							{activeText}
-						</Text>
+						</RNText>
 					</ScrollView>
 				</View>
 			}
