@@ -7,7 +7,6 @@ export interface PlatformConfig {
 }
 
 export interface Settings {
-	enabled: boolean
 	rewriteOnEdit: boolean
 	stripTracking: boolean
 	platforms: Record<PlatformKey, PlatformConfig>
@@ -53,7 +52,6 @@ export const PLATFORMS: readonly PlatformMeta[] = [
 ] as const
 
 export const DefaultSettings: Settings = {
-	enabled: true,
 	rewriteOnEdit: true,
 	stripTracking: true,
 	platforms: {

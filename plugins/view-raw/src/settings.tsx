@@ -31,15 +31,6 @@ export default function SettingsComponent({
 				<Stack spacing={20}>
 					<TableRowGroup title="General" hasIcons>
 						<TableSwitchRow
-							icon={<TableRowAssetIcon name="EyeIcon" />}
-							label="Enable View Raw"
-							subLabel="Add a View Raw option to the message long-press menu."
-							value={settings.enabled}
-							onValueChange={enabled => {
-								void storage.set({ enabled })
-							}}
-						/>
-						<TableSwitchRow
 							icon={<TableRowAssetIcon name="PaperPlusIcon" />}
 							label="Compact JSON"
 							subLabel="Show minified single-line JSON instead of formatted output."

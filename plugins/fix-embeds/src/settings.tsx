@@ -19,7 +19,6 @@ export default function SettingsComponent({
 }: SettingsProps) {
 	const cached = storage.use() as Partial<Settings> | undefined
 	const settings: Settings = {
-		enabled: cached?.enabled ?? DefaultSettings.enabled,
 		rewriteOnEdit: cached?.rewriteOnEdit ?? DefaultSettings.rewriteOnEdit,
 		stripTracking: cached?.stripTracking ?? DefaultSettings.stripTracking,
 		platforms: {
@@ -72,15 +71,6 @@ export default function SettingsComponent({
 			>
 				<Stack spacing={20}>
 					<TableRowGroup title="General" hasIcons>
-						<TableSwitchRow
-							icon={<TableRowAssetIcon name="LinkIcon" />}
-							label="Enable FixEmbeds"
-							subLabel="Rewrite social links to embed-friendly domains on send."
-							value={settings.enabled}
-							onValueChange={enabled => {
-								void storage.set({ ...settings, enabled }, true)
-							}}
-						/>
 						<TableSwitchRow
 							icon={<TableRowAssetIcon name="PencilIcon" />}
 							label="Fix on Message Edit"

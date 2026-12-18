@@ -57,15 +57,6 @@ export default function SettingsComponent({
 					<TableRowGroup title="General" hasIcons>
 						<TableSwitchRow
 							icon={<TableRowAssetIcon name="ChatDotsIcon" />}
-							label="Enable Split Large Messages"
-							subLabel="Split outgoing messages over the character limit."
-							value={settings.enabled}
-							onValueChange={enabled => {
-								void storage.set({ enabled })
-							}}
-						/>
-						<TableSwitchRow
-							icon={<TableRowAssetIcon name="TextIcon" />}
 							label="Smart Splitting"
 							subLabel="Split at paragraphs, lines, or spaces before cutting mid-word."
 							value={settings.smartSplit}

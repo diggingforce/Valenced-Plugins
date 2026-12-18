@@ -87,7 +87,6 @@ const URL_RE = /https?:\/\/[^\s<>()]+/gi
 
 function mergeSettings(raw: Partial<Settings> | undefined): Settings {
 	return {
-		enabled: raw?.enabled ?? DefaultSettings.enabled,
 		rewriteOnEdit: raw?.rewriteOnEdit ?? DefaultSettings.rewriteOnEdit,
 		stripTracking: raw?.stripTracking ?? DefaultSettings.stripTracking,
 		platforms: {
@@ -225,7 +224,7 @@ export function rewriteLinks(
 	rawSettings?: Partial<Settings>,
 ): string {
 	const settings = mergeSettings(rawSettings)
-	if (!settings.enabled || !content.includes('http')) return content
+	if (!content.includes('http')) return content
 
 	const segments = content.split(CODE_SEGMENT_RE)
 	let changed = false

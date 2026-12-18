@@ -1,13 +1,11 @@
 export type RawTab = 'content' | 'details' | 'json'
 
 export interface Settings {
-	enabled: boolean
 	defaultTab: RawTab
 	compactJson: boolean
 }
 
 export const DefaultSettings: Settings = {
-	enabled: true,
 	defaultTab: 'content',
 	compactJson: false,
 }

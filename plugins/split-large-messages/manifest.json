@@ -4,7 +4,7 @@
 	"name": "Split Large Messages",
 	"description": "Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"icon": "ChatDotsIcon",
 	"dependencies": {
 		"valenced.api": {

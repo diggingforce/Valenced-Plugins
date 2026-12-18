@@ -186,7 +186,6 @@ export function startTracking(
 		const settings = normalizeSettings(
 			storage.cache as Partial<Settings> | undefined,
 		)
-		if (!settings.enabled) return
 
 		const event: RelationshipEvent = {
 			id: `${kind}-${targetId}-${Date.now()}`,
@@ -303,7 +302,6 @@ export function startTracking(
 				const settings = normalizeSettings(
 					storage.cache as Partial<Settings> | undefined,
 				)
-				if (!settings.enabled) return payload
 
 				const relStore = Stores?.RelationshipStore as unknown as
 					| RelationshipStoreLike
@@ -339,7 +337,7 @@ export function startTracking(
 				const settings = normalizeSettings(
 					storage.cache as Partial<Settings> | undefined,
 				)
-				if (!settings.enabled || !settings.notifyGuildRemoved) return payload
+				if (!settings.notifyGuildRemoved) return payload
 
 				const guildStore = Stores?.GuildStore as unknown as
 					| GuildStoreLike
@@ -365,7 +363,7 @@ export function startTracking(
 					const settings = normalizeSettings(
 						storage.cache as Partial<Settings> | undefined,
 					)
-					if (!settings.enabled || !settings.notifyGroupRemoved) return payload
+					if (!settings.notifyGroupRemoved) return payload
 
 					const chStore = Stores?.ChannelStore as unknown as
 						| ChannelStoreLike
@@ -399,7 +397,7 @@ export function startTracking(
 				const settings = normalizeSettings(
 					storage.cache as Partial<Settings> | undefined,
 				)
-				if (!settings.enabled || !settings.notifyGroupMemberLeft) return payload
+				if (!settings.notifyGroupMemberLeft) return payload
 
 				const chStore = Stores?.ChannelStore as unknown as
 					| ChannelStoreLike

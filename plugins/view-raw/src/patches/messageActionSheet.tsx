@@ -288,8 +288,7 @@ export function patchMessageActionSheet(
 						'default',
 						function (args, orig) {
 							const tree = Reflect.apply(orig, this, args)
-							const settings = getSettings(storage)
-							if (!settings.enabled || !args[0]?.message?.id) return tree
+							if (!args[0]?.message?.id) return tree
 							return injectIntoTree(tree, () => openForMessage(args[0]))
 						},
 					),
@@ -313,9 +312,8 @@ export function patchMessageActionSheet(
 				return args
 			}
 
-			const settings = getSettings(storage)
 			const props = rawProps as MessageSheetProps | undefined
-			if (!settings.enabled || !props?.message?.id) return args
+			if (!props?.message?.id) return args
 
 			sheetPromise.then(instance => {
 				if (

@@ -16,7 +16,6 @@ export interface RelationshipEvent {
 }
 
 export interface Settings {
-	enabled: boolean
 	showToasts: boolean
 	notifyFriendRemoved: boolean
 	notifyRequestCanceled: boolean
@@ -27,7 +26,6 @@ export interface Settings {
 }
 
 export const DefaultSettings: Settings = {
-	enabled: true,
 	showToasts: true,
 	notifyFriendRemoved: true,
 	notifyRequestCanceled: false,

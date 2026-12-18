@@ -1,7 +1,6 @@
 export type PartNumberStyle = 'none' | 'header' | 'footer'
 
 export interface Settings {
-	enabled: boolean
 	useCustomLimit: boolean
 	customLimit: number
 	smartSplit: boolean
@@ -13,7 +12,6 @@ export interface Settings {
 }
 
 export const DefaultSettings: Settings = {
-	enabled: true,
 	useCustomLimit: false,
 	customLimit: 2000,
 	smartSplit: true,

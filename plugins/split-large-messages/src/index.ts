@@ -82,8 +82,6 @@ export default plugin<{ jsonStorage: Settings }>({
 								lastRealMax = realMax
 							}
 							const settings = getSettings()
-							if (!settings.enabled) return realMax
-
 							const effectiveChunkLimit = settings.useCustomLimit
 								? Math.min(settings.customLimit, realMax)
 								: realMax
@@ -102,10 +100,6 @@ export default plugin<{ jsonStorage: Settings }>({
 					cleanup(
 						instead(messages, 'sendMessage', async function (args, orig) {
 							const settings = getSettings()
-							if (!settings.enabled) {
-								return Reflect.apply(orig, this, args)
-							}
-
 							const [channelId, message, clearDraft, options] = args
 							if (
 								!message ||

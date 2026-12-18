@@ -88,13 +88,6 @@ export default function SettingsComponent({
 					<TableRowGroup title="General" hasIcons>
 						<TableSwitchRow
 							icon={<TableRowAssetIcon name="BellIcon" />}
-							label="Enable Relationship Notifier"
-							subLabel="Watch for unfriends, server removals, and group DM changes."
-							value={settings.enabled}
-							onValueChange={enabled => update({ enabled })}
-						/>
-						<TableSwitchRow
-							icon={<TableRowAssetIcon name="ChatDotsIcon" />}
 							label="Show Toasts"
 							subLabel="Pop up a brief toast when an event happens. Events are still logged when off."
 							value={settings.showToasts}

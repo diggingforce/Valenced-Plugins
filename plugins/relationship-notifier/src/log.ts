@@ -9,7 +9,6 @@ export function normalizeSettings(
 	raw: Partial<Settings> | undefined,
 ): Settings {
 	return {
-		enabled: raw?.enabled ?? DefaultSettings.enabled,
 		showToasts: raw?.showToasts ?? DefaultSettings.showToasts,
 		notifyFriendRemoved:
 			raw?.notifyFriendRemoved ?? DefaultSettings.notifyFriendRemoved,
