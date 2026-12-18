@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "name": "hxraira's Valenced Plugins",
+  "description": "Plugins for Valenced by hxraira.",
+  "plugins": {
+    "hxraira.split-large-messages": {
+      "name": "Split Large Messages",
+      "description": "Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "ChatDotsIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.0.zip",
+          "sha256": "9d0d18bad9699c8c34f1af0bb7aec5a384241f1d03843de3a1b01ba1db179f69",
+          "size": 15665,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    }
+  }
+}
