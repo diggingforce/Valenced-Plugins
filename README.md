@@ -19,6 +19,7 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 | View Raw              | Lets you check a message's raw text, IDs, timestamps, and JSON from the long-press menu.                            |
 | Relationship Notifier | Tells you when someone unfriends you, kicks you from a server, or leaves a group DM, and saves a local history.     |
 | Purge                 | Bulk-deletes your own recent messages with `/purge`, paced with random delays and cooldowns.                        |
+| YouBar Voice          | Control your voice call right from the You Bar with mute, deafen, soundboard, and disconnect buttons.               |
 
 ## Build from source
 
