@@ -6,7 +6,6 @@ import { instead } from '@valenced/patcher'
 import { pList } from '@valenced/plugins/_'
 import { Image, View } from 'react-native'
 import { normalizeSettings } from '../types'
-import type { JsonStorage } from '@valenced/json-storage'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { ReactNode } from 'react'
 import type { Settings } from '../types'
@@ -146,30 +145,41 @@ function wrapWithPinBadge(card: ReactNode): ReactNode {
 }
 
 export function patchPluginsList(
-	cleanup: PluginApi<{ jsonStorage: Settings }>['cleanup'],
-	storage: JsonStorage<Settings>,
+	api: PluginApi<{ jsonStorage: Settings }>,
 ): void {
 	const fl = FlashList?.FlashList as unknown as
 		| {
+				render?: (props: Record<string, unknown>, ref: unknown) => ReactNode
 				type?: {
 					render?: (props: Record<string, unknown>, ref: unknown) => ReactNode
 				}
 		  }
 		| undefined
 
-	const target = fl?.type
+	const target =
+		typeof fl?.type?.render === 'function'
+			? fl.type
+			: typeof fl?.render === 'function'
+				? fl
+				: undefined
 	if (!target || typeof target.render !== 'function') return
 
-	cleanup(
+	const storage = api.jsonStorage
+
+	const refreshList = () => {
+		try {
+			const unclaim = api.pluginSettings?.claimPlugins(() => false)
+			unclaim?.()
+		} catch {}
+	}
+
+	api.cleanup(
 		instead(
 			target as {
 				render: (props: Record<string, unknown>, ref: unknown) => ReactNode
 			},
 			'render',
 			function (args, orig) {
-				const settings = normalizeSettings(
-					storage.use() as Partial<Settings> | undefined,
-				)
 				const props = args[0]
 				if (!props || !Array.isArray(props.data)) {
 					return Reflect.apply(orig, this, args)
@@ -183,6 +193,9 @@ export function patchPluginsList(
 					return Reflect.apply(orig, this, args)
 				}
 
+				const settings = normalizeSettings(
+					storage.cache as Partial<Settings> | undefined,
+				)
 				const nextData = reorderData(data, settings.pinnedIds)
 				const pinnedSet = new Set(settings.pinnedIds)
 				const origRenderItem = props.renderItem as
@@ -211,4 +224,10 @@ export function patchPluginsList(
 			},
 		),
 	)
+
+	api.cleanup(storage.subscribe(refreshList))
+
+	try {
+		api.pluginSettings?.claimPlugins(() => false)
+	} catch {}
 }

@@ -9,9 +9,9 @@ export default plugin<{ jsonStorage: Settings }>({
 		load: true,
 		default: DefaultSettings,
 	},
-	start({ cleanup, jsonStorage }) {
-		patchOptionsSheet(cleanup, jsonStorage)
-		patchPluginsList(cleanup, jsonStorage)
+	start(api) {
+		patchOptionsSheet(api.cleanup, api.jsonStorage)
+		patchPluginsList(api)
 	},
 	SettingsComponent,
 })
