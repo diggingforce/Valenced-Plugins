@@ -304,6 +304,30 @@
           }
         }
       }
+    },
+    "hxraira.youbar-voice": {
+      "name": "YouBar Voice",
+      "description": "Control your voice call right from the You Bar with mute, deafen, soundboard, and disconnect buttons.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "PhoneCallIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.youbar-voice@1.0.0.zip",
+          "sha256": "a41f4248574c80185884b79f9c562a49f9586b7da4e9a654e7b7a18122d54246",
+          "size": 16020,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
     }
   }
 }
