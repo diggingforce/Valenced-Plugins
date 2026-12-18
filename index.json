@@ -55,15 +55,28 @@
       "name": "View Raw",
       "description": "Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.",
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-      "icon": "TextIcon",
+      "icon": "EyeIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.0.zip",
           "sha256": "947f2a1d5c9a34566d02d3c8815d802b79ce9f9b3de846877d03b53a9b4f6b85",
           "size": 15912,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.1.zip",
+          "sha256": "0bfa2614027e39421ff447d7c65d47868e41c8aa2132979e066ab405f2eb40e6",
+          "size": 16828,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
