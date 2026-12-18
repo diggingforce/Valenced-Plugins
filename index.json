@@ -9,13 +9,26 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "LinkIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.fix-embeds@1.0.0.zip",
           "sha256": "e9c8c11e09cda1b542edb69c5b00e27fc4e1a71d19496eeda84c1291acae0eed",
           "size": 15106,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.fix-embeds@1.0.1.zip",
+          "sha256": "1fa2f31f8505b8bd188d28cae54ebaad7af76239d66ba82bc368e7a3e112ab13",
+          "size": 15030,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -33,13 +46,26 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "BellIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.relationship-notifier@1.0.0.zip",
           "sha256": "0026ba7677f2af15e3d51b0cbbe2ef2b54bd91ced312e4bfd59df0339b4bfea7",
           "size": 15866,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.relationship-notifier@1.0.1.zip",
+          "sha256": "4a7e5b9173e0dda691495822bd906df7513c2bac901dbb49701db083611b7823",
+          "size": 15775,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -57,13 +83,26 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "ChatDotsIcon",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.1"
       },
       "versions": {
         "1.0.0": {
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.0.zip",
           "sha256": "9d0d18bad9699c8c34f1af0bb7aec5a384241f1d03843de3a1b01ba1db179f69",
           "size": 15665,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.1": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.1.zip",
+          "sha256": "6e878aaa6fc7d768be42d06689a552bd3c20c9dca82510c1fc9abf4718cf7d67",
+          "size": 15594,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -81,7 +120,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "EyeIcon",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.0.3"
       },
       "versions": {
         "1.0.0": {
@@ -114,6 +153,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.2.zip",
           "sha256": "5e592b4cfff19b2a2ef0dd53422af2d58f878f01d3bb8ddc6ca5b70e9d5abd9d",
           "size": 16868,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.3": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.3.zip",
+          "sha256": "1c5749c102a09eda28c93d5eabee57b27cd5e7c4c66bfde21b580da6045c8922",
+          "size": 16799,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
