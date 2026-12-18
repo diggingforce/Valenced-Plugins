@@ -1,7 +1,7 @@
 import Page from '@valenced/components/Page'
 import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { normalizeSettings } from './pacing'
 import {
@@ -19,15 +19,8 @@ import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import type { Settings } from './types'
 
-const {
-	Button,
-	Slider,
-	Stack,
-	TableRow,
-	TableRowGroup,
-	TableSwitchRow,
-	TextInput,
-} = Design
+const { Button, Stack, TableRow, TableRowGroup, TableSwitchRow, TextInput } =
+	Design
 
 type SettingsProps = ComponentProps<
 	PluginSettingsComponent<{ jsonStorage: Settings }>
@@ -46,42 +39,36 @@ function nearestStepIndex(steps: readonly number[], value: number): number {
 	return bestIdx
 }
 
-function StepSliderRow({
+function StepRow({
 	label,
+	subLabel,
 	steps,
 	value,
 	format,
 	onCommit,
 }: {
 	label: string
+	subLabel?: string
 	steps: readonly number[]
 	value: number
 	format: (val: number) => string
 	onCommit: (val: number) => void
 }) {
-	const [index, setIndex] = useState(() => nearestStepIndex(steps, value))
-	const dragging = useRef(false)
+	const index = nearestStepIndex(steps, value)
+	const currentVal = steps[index] ?? value
 
-	useEffect(() => {
-		if (!dragging.current) {
-			setIndex(nearestStepIndex(steps, value))
-		}
-	}, [steps, value])
-
-	const commitIndex = (raw: number) => {
-		const clamped = Math.max(0, Math.min(steps.length - 1, Math.round(raw)))
-		setIndex(clamped)
+	const stepTo = (nextIdx: number) => {
+		const clamped = Math.max(0, Math.min(steps.length - 1, nextIdx))
 		const next = steps[clamped]
 		if (next !== undefined && next !== value) {
 			onCommit(next)
 		}
 	}
 
-	const currentVal = steps[index] ?? value
-
 	return (
 		<TableRow
 			label={label}
+			subLabel={subLabel}
 			trailing={
 				<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
 					<Button
@@ -89,7 +76,7 @@ function StepSliderRow({
 						size="sm"
 						variant="secondary"
 						disabled={index <= 0}
-						onPress={() => commitIndex(index - 1)}
+						onPress={() => stepTo(index - 1)}
 					/>
 					<TableRow.TrailingText text={format(currentVal)} />
 					<Button
@@ -97,27 +84,7 @@ function StepSliderRow({
 						size="sm"
 						variant="secondary"
 						disabled={index >= steps.length - 1}
-						onPress={() => commitIndex(index + 1)}
-					/>
-				</View>
-			}
-			subLabel={
-				<View style={{ paddingTop: 6, paddingBottom: 4 }}>
-					<Slider
-						minimumValue={0}
-						maximumValue={steps.length - 1}
-						step={1}
-						value={index}
-						onSlidingStart={() => {
-							dragging.current = true
-						}}
-						onValueChange={val => {
-							setIndex(Math.max(0, Math.min(steps.length - 1, Math.round(val))))
-						}}
-						onSlidingComplete={val => {
-							dragging.current = false
-							commitIndex(val)
-						}}
+						onPress={() => stepTo(index + 1)}
 					/>
 				</View>
 			}
@@ -213,29 +180,33 @@ export default function SettingsComponent({
 					</TableRowGroup>
 
 					<TableRowGroup title="Safety & Pacing">
-						<StepSliderRow
+						<StepRow
 							label="Max Messages per Purge"
+							subLabel="Range: 10 to 250"
 							steps={MAX_PER_RUN_STEPS}
 							value={settings.maxPerRun}
 							format={v => `${v}`}
 							onCommit={maxPerRun => update({ maxPerRun })}
 						/>
-						<StepSliderRow
+						<StepRow
 							label="Ask Confirmation Above"
+							subLabel="Confirm before larger purges"
 							steps={CONFIRM_STEPS}
 							value={settings.confirmAbove}
 							format={v => (v === 0 ? 'Always' : `${v} msgs`)}
 							onCommit={confirmAbove => update({ confirmAbove })}
 						/>
-						<StepSliderRow
+						<StepRow
 							label="Cooldown Every"
+							subLabel="Slow to 3 to 5s for 2 minutes"
 							steps={COOLDOWN_EVERY_STEPS}
 							value={settings.cooldownEvery}
 							format={v => `${v} msgs`}
 							onCommit={cooldownEvery => update({ cooldownEvery })}
 						/>
-						<StepSliderRow
+						<StepRow
 							label="History Scan Depth"
+							subLabel="How far back to search for your messages"
 							steps={SCAN_PAGE_STEPS}
 							value={settings.maxScanPages}
 							format={v => `${v * 50} msgs`}

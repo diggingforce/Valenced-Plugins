@@ -4,7 +4,7 @@
 	"name": "Purge",
 	"description": "Bulk-deletes your own recent messages with /purge, paced with random delays and cooldowns.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"icon": "TrashIcon",
 	"dependencies": {
 		"valenced.api": {
