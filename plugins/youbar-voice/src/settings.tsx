@@ -50,14 +50,14 @@ export default function SettingsComponent({
 						<TableSwitchRow
 							icon={<TableRowAssetIcon name="MicrophoneIcon" />}
 							label="Mute"
-							subLabel="Turn off if Discord already puts a mute button in your You Bar."
+							subLabel="Mute or unmute your mic during calls."
 							value={settings.showMute}
 							onValueChange={showMute => update({ showMute })}
 						/>
 						<TableSwitchRow
 							icon={<TableRowAssetIcon name="HeadphonesIcon" />}
 							label="Deafen"
-							subLabel="Turn off if Discord already puts a deafen button in your You Bar."
+							subLabel="Deafen or undeafen audio during calls."
 							value={settings.showDeafen}
 							onValueChange={showDeafen => update({ showDeafen })}
 						/>
