@@ -27,6 +27,30 @@
         }
       }
     },
+    "hxraira.relationship-notifier": {
+      "name": "Relationship Notifier",
+      "description": "Notifies you and keeps a local log when someone unfriends you, removes you from a server, or leaves a group DM.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "BellIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.relationship-notifier@1.0.0.zip",
+          "sha256": "0026ba7677f2af15e3d51b0cbbe2ef2b54bd91ced312e4bfd59df0339b4bfea7",
+          "size": 15866,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hxraira.split-large-messages": {
       "name": "Split Large Messages",
       "description": "Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact.",
@@ -57,7 +81,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "EyeIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -77,6 +101,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.1.zip",
           "sha256": "0bfa2614027e39421ff447d7c65d47868e41c8aa2132979e066ab405f2eb40e6",
           "size": 16828,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.2.zip",
+          "sha256": "5e592b4cfff19b2a2ef0dd53422af2d58f878f01d3bb8ddc6ca5b70e9d5abd9d",
+          "size": 16868,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
