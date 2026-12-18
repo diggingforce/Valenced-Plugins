@@ -1,7 +1,7 @@
 import Page from '@valenced/components/Page'
 import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { normalizeSettings } from './pacing'
 import {
@@ -46,6 +46,85 @@ function nearestStepIndex(steps: readonly number[], value: number): number {
 	return bestIdx
 }
 
+function StepSliderRow({
+	label,
+	steps,
+	value,
+	format,
+	onCommit,
+}: {
+	label: string
+	steps: readonly number[]
+	value: number
+	format: (val: number) => string
+	onCommit: (val: number) => void
+}) {
+	const [index, setIndex] = useState(() => nearestStepIndex(steps, value))
+	const dragging = useRef(false)
+
+	useEffect(() => {
+		if (!dragging.current) {
+			setIndex(nearestStepIndex(steps, value))
+		}
+	}, [steps, value])
+
+	const commitIndex = (raw: number) => {
+		const clamped = Math.max(0, Math.min(steps.length - 1, Math.round(raw)))
+		setIndex(clamped)
+		const next = steps[clamped]
+		if (next !== undefined && next !== value) {
+			onCommit(next)
+		}
+	}
+
+	const currentVal = steps[index] ?? value
+
+	return (
+		<TableRow
+			label={label}
+			trailing={
+				<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+					<Button
+						text="-"
+						size="sm"
+						variant="secondary"
+						disabled={index <= 0}
+						onPress={() => commitIndex(index - 1)}
+					/>
+					<TableRow.TrailingText text={format(currentVal)} />
+					<Button
+						text="+"
+						size="sm"
+						variant="secondary"
+						disabled={index >= steps.length - 1}
+						onPress={() => commitIndex(index + 1)}
+					/>
+				</View>
+			}
+			subLabel={
+				<View style={{ paddingTop: 6, paddingBottom: 4 }}>
+					<Slider
+						minimumValue={0}
+						maximumValue={steps.length - 1}
+						step={1}
+						value={index}
+						onSlidingStart={() => {
+							dragging.current = true
+						}}
+						onValueChange={val => {
+							setIndex(Math.max(0, Math.min(steps.length - 1, Math.round(val))))
+						}}
+						onSlidingComplete={val => {
+							dragging.current = false
+							commitIndex(val)
+						}}
+					/>
+				</View>
+			}
+		/>
+	)
+}
+
 export default function SettingsComponent({
 	api: { jsonStorage: storage },
 }: SettingsProps) {
@@ -58,7 +137,7 @@ export default function SettingsComponent({
 	useEffect(() => subscribePurgeProgress(setProgress), [])
 
 	const update = (patch: Partial<Settings>) => {
-		void storage.set({ ...settings, ...patch }, true)
+		void storage.set(patch)
 	}
 
 	return (
@@ -134,130 +213,33 @@ export default function SettingsComponent({
 					</TableRowGroup>
 
 					<TableRowGroup title="Safety & Pacing">
-						<TableRow
+						<StepSliderRow
 							label="Max Messages per Purge"
-							trailing={
-								<TableRow.TrailingText text={`${settings.maxPerRun}`} />
-							}
-							subLabel={
-								<Slider
-									minimumValue={0}
-									maximumValue={MAX_PER_RUN_STEPS.length - 1}
-									step={1}
-									value={nearestStepIndex(
-										MAX_PER_RUN_STEPS,
-										settings.maxPerRun,
-									)}
-									startIcon={
-										<TableRow.TrailingText text={`${MAX_PER_RUN_STEPS[0]}`} />
-									}
-									endIcon={
-										<TableRow.TrailingText
-											text={`${MAX_PER_RUN_STEPS[MAX_PER_RUN_STEPS.length - 1]}`}
-										/>
-									}
-									onValueChange={idx => {
-										const next = MAX_PER_RUN_STEPS[Math.round(idx)]
-										if (next !== undefined) update({ maxPerRun: next })
-									}}
-								/>
-							}
+							steps={MAX_PER_RUN_STEPS}
+							value={settings.maxPerRun}
+							format={v => `${v}`}
+							onCommit={maxPerRun => update({ maxPerRun })}
 						/>
-						<TableRow
+						<StepSliderRow
 							label="Ask Confirmation Above"
-							trailing={
-								<TableRow.TrailingText
-									text={
-										settings.confirmAbove === 0
-											? 'Always'
-											: `${settings.confirmAbove} msgs`
-									}
-								/>
-							}
-							subLabel={
-								<Slider
-									minimumValue={0}
-									maximumValue={CONFIRM_STEPS.length - 1}
-									step={1}
-									value={nearestStepIndex(CONFIRM_STEPS, settings.confirmAbove)}
-									startIcon={<TableRow.TrailingText text="All" />}
-									endIcon={
-										<TableRow.TrailingText
-											text={`${CONFIRM_STEPS[CONFIRM_STEPS.length - 1]}`}
-										/>
-									}
-									onValueChange={idx => {
-										const next = CONFIRM_STEPS[Math.round(idx)]
-										if (next !== undefined) update({ confirmAbove: next })
-									}}
-								/>
-							}
+							steps={CONFIRM_STEPS}
+							value={settings.confirmAbove}
+							format={v => (v === 0 ? 'Always' : `${v} msgs`)}
+							onCommit={confirmAbove => update({ confirmAbove })}
 						/>
-						<TableRow
+						<StepSliderRow
 							label="Cooldown Every"
-							trailing={
-								<TableRow.TrailingText
-									text={`${settings.cooldownEvery} msgs`}
-								/>
-							}
-							subLabel={
-								<Slider
-									minimumValue={0}
-									maximumValue={COOLDOWN_EVERY_STEPS.length - 1}
-									step={1}
-									value={nearestStepIndex(
-										COOLDOWN_EVERY_STEPS,
-										settings.cooldownEvery,
-									)}
-									startIcon={
-										<TableRow.TrailingText
-											text={`${COOLDOWN_EVERY_STEPS[0]}`}
-										/>
-									}
-									endIcon={
-										<TableRow.TrailingText
-											text={`${COOLDOWN_EVERY_STEPS[COOLDOWN_EVERY_STEPS.length - 1]}`}
-										/>
-									}
-									onValueChange={idx => {
-										const next = COOLDOWN_EVERY_STEPS[Math.round(idx)]
-										if (next !== undefined) update({ cooldownEvery: next })
-									}}
-								/>
-							}
+							steps={COOLDOWN_EVERY_STEPS}
+							value={settings.cooldownEvery}
+							format={v => `${v} msgs`}
+							onCommit={cooldownEvery => update({ cooldownEvery })}
 						/>
-						<TableRow
+						<StepSliderRow
 							label="History Scan Depth"
-							trailing={
-								<TableRow.TrailingText
-									text={`${settings.maxScanPages * 50} msgs`}
-								/>
-							}
-							subLabel={
-								<Slider
-									minimumValue={0}
-									maximumValue={SCAN_PAGE_STEPS.length - 1}
-									step={1}
-									value={nearestStepIndex(
-										SCAN_PAGE_STEPS,
-										settings.maxScanPages,
-									)}
-									startIcon={
-										<TableRow.TrailingText
-											text={`${SCAN_PAGE_STEPS[0] * 50}`}
-										/>
-									}
-									endIcon={
-										<TableRow.TrailingText
-											text={`${SCAN_PAGE_STEPS[SCAN_PAGE_STEPS.length - 1] * 50}`}
-										/>
-									}
-									onValueChange={idx => {
-										const next = SCAN_PAGE_STEPS[Math.round(idx)]
-										if (next !== undefined) update({ maxScanPages: next })
-									}}
-								/>
-							}
+							steps={SCAN_PAGE_STEPS}
+							value={settings.maxScanPages}
+							format={v => `${v * 50} msgs`}
+							onCommit={maxScanPages => update({ maxScanPages })}
 						/>
 						<TableRow
 							label="Built-in Delay Tiers"

@@ -1,7 +1,8 @@
 import Page from '@valenced/components/Page'
 import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
-import { ScrollView } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import { ScrollView, View } from 'react-native'
 import {
 	CHUNK_LIMIT_STEPS,
 	DELAY_STEPS,
@@ -13,6 +14,7 @@ import type { ComponentProps } from 'react'
 import type { PartNumberStyle, Settings } from './types'
 
 const {
+	Button,
 	Slider,
 	Stack,
 	TableRadioGroup,
@@ -37,6 +39,85 @@ function nearestStepIndex(steps: readonly number[], value: number): number {
 		}
 	}
 	return bestIdx
+}
+
+function StepSliderRow({
+	label,
+	steps,
+	value,
+	format,
+	onCommit,
+}: {
+	label: string
+	steps: readonly number[]
+	value: number
+	format: (val: number) => string
+	onCommit: (val: number) => void
+}) {
+	const [index, setIndex] = useState(() => nearestStepIndex(steps, value))
+	const dragging = useRef(false)
+
+	useEffect(() => {
+		if (!dragging.current) {
+			setIndex(nearestStepIndex(steps, value))
+		}
+	}, [steps, value])
+
+	const commitIndex = (raw: number) => {
+		const clamped = Math.max(0, Math.min(steps.length - 1, Math.round(raw)))
+		setIndex(clamped)
+		const next = steps[clamped]
+		if (next !== undefined && next !== value) {
+			onCommit(next)
+		}
+	}
+
+	const currentVal = steps[index] ?? value
+
+	return (
+		<TableRow
+			label={label}
+			trailing={
+				<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+					<Button
+						text="-"
+						size="sm"
+						variant="secondary"
+						disabled={index <= 0}
+						onPress={() => commitIndex(index - 1)}
+					/>
+					<TableRow.TrailingText text={format(currentVal)} />
+					<Button
+						text="+"
+						size="sm"
+						variant="secondary"
+						disabled={index >= steps.length - 1}
+						onPress={() => commitIndex(index + 1)}
+					/>
+				</View>
+			}
+			subLabel={
+				<View style={{ paddingTop: 6, paddingBottom: 4 }}>
+					<Slider
+						minimumValue={0}
+						maximumValue={steps.length - 1}
+						step={1}
+						value={index}
+						onSlidingStart={() => {
+							dragging.current = true
+						}}
+						onValueChange={val => {
+							setIndex(Math.max(0, Math.min(steps.length - 1, Math.round(val))))
+						}}
+						onSlidingComplete={val => {
+							dragging.current = false
+							commitIndex(val)
+						}}
+					/>
+				</View>
+			}
+		/>
+	)
 }
 
 export default function SettingsComponent({
@@ -94,93 +175,33 @@ export default function SettingsComponent({
 							}}
 						/>
 						{settings.useCustomLimit && (
-							<TableRow
+							<StepSliderRow
 								label="Characters per Chunk"
-								trailing={
-									<TableRow.TrailingText text={`${settings.customLimit}`} />
-								}
-								subLabel={
-									<Slider
-										minimumValue={0}
-										maximumValue={CHUNK_LIMIT_STEPS.length - 1}
-										step={1}
-										value={nearestStepIndex(
-											CHUNK_LIMIT_STEPS,
-											settings.customLimit,
-										)}
-										startIcon={
-											<TableRow.TrailingText text={`${CHUNK_LIMIT_STEPS[0]}`} />
-										}
-										endIcon={
-											<TableRow.TrailingText
-												text={`${CHUNK_LIMIT_STEPS[CHUNK_LIMIT_STEPS.length - 1]}`}
-											/>
-										}
-										onValueChange={idx => {
-											const next = CHUNK_LIMIT_STEPS[Math.round(idx)]
-											if (next !== undefined) {
-												void storage.set({ customLimit: next })
-											}
-										}}
-									/>
-								}
+								steps={CHUNK_LIMIT_STEPS}
+								value={settings.customLimit}
+								format={v => `${v}`}
+								onCommit={customLimit => {
+									void storage.set({ customLimit })
+								}}
 							/>
 						)}
-						<TableRow
+						<StepSliderRow
 							label="Delay Between Chunks"
-							trailing={
-								<TableRow.TrailingText text={`${settings.delayMs}ms`} />
-							}
-							subLabel={
-								<Slider
-									minimumValue={0}
-									maximumValue={DELAY_STEPS.length - 1}
-									step={1}
-									value={nearestStepIndex(DELAY_STEPS, settings.delayMs)}
-									startIcon={
-										<TableRow.TrailingText text={`${DELAY_STEPS[0]}ms`} />
-									}
-									endIcon={
-										<TableRow.TrailingText
-											text={`${DELAY_STEPS[DELAY_STEPS.length - 1]}ms`}
-										/>
-									}
-									onValueChange={idx => {
-										const next = DELAY_STEPS[Math.round(idx)]
-										if (next !== undefined) {
-											void storage.set({ delayMs: next })
-										}
-									}}
-								/>
-							}
+							steps={DELAY_STEPS}
+							value={settings.delayMs}
+							format={v => `${v}ms`}
+							onCommit={delayMs => {
+								void storage.set({ delayMs })
+							}}
 						/>
-						<TableRow
+						<StepSliderRow
 							label="Max Chunks per Message"
-							trailing={
-								<TableRow.TrailingText text={`${settings.maxChunks} parts`} />
-							}
-							subLabel={
-								<Slider
-									minimumValue={0}
-									maximumValue={MAX_CHUNK_STEPS.length - 1}
-									step={1}
-									value={nearestStepIndex(MAX_CHUNK_STEPS, settings.maxChunks)}
-									startIcon={
-										<TableRow.TrailingText text={`${MAX_CHUNK_STEPS[0]}`} />
-									}
-									endIcon={
-										<TableRow.TrailingText
-											text={`${MAX_CHUNK_STEPS[MAX_CHUNK_STEPS.length - 1]}`}
-										/>
-									}
-									onValueChange={idx => {
-										const next = MAX_CHUNK_STEPS[Math.round(idx)]
-										if (next !== undefined) {
-											void storage.set({ maxChunks: next })
-										}
-									}}
-								/>
-							}
+							steps={MAX_CHUNK_STEPS}
+							value={settings.maxChunks}
+							format={v => `${v} parts`}
+							onCommit={maxChunks => {
+								void storage.set({ maxChunks })
+							}}
 						/>
 					</TableRowGroup>
 
