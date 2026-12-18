@@ -4,7 +4,7 @@ Plugins for the [Valenced](https://github.com/Valenced/valenced) Discord mod cli
 
 ## Install
 
-Open Discord -> Settings -> Valenced -> Plugins -> Repositories -> Add Repository and paste this URL:
+Open Discord -> Settings -> Valenced Plugins -> Settings Gear -> Paste the URL below -> Add Repository:
 
 ```text
 https://diggingforce.github.io/Valenced-Plugins/index.json
