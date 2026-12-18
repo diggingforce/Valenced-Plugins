@@ -3,6 +3,30 @@
   "name": "hxraira's Valenced Plugins",
   "description": "Plugins for Valenced by hxraira.",
   "plugins": {
+    "hxraira.fix-embeds": {
+      "name": "FixEmbeds",
+      "description": "Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to embed-friendly domains when sending messages.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "LinkIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.fix-embeds@1.0.0.zip",
+          "sha256": "e9c8c11e09cda1b542edb69c5b00e27fc4e1a71d19496eeda84c1291acae0eed",
+          "size": 15106,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hxraira.split-large-messages": {
       "name": "Split Large Messages",
       "description": "Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact.",
@@ -16,6 +40,30 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.0.zip",
           "sha256": "9d0d18bad9699c8c34f1af0bb7aec5a384241f1d03843de3a1b01ba1db179f69",
           "size": 15665,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "hxraira.view-raw": {
+      "name": "View Raw",
+      "description": "Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "TextIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.0.zip",
+          "sha256": "947f2a1d5c9a34566d02d3c8815d802b79ce9f9b3de846877d03b53a9b4f6b85",
+          "size": 15912,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
