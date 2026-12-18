@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "id": "hxraira.purge",
+  "name": "Purge",
+  "description": "Bulk-deletes your own recent messages with /purge, paced with random delays and cooldowns.",
+  "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+  "version": "1.0.0",
+  "icon": "TrashIcon",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}

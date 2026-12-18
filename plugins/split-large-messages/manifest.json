@@ -2,9 +2,9 @@
 	"format": 1,
 	"id": "hxraira.split-large-messages",
 	"name": "Split Large Messages",
-	"description": "Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact.",
+	"description": "Breaks long messages into smaller parts when you go over Discord's character limit, without breaking codeblocks.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"icon": "ChatDotsIcon",
 	"dependencies": {
 		"valenced.api": {

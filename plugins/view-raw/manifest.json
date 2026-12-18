@@ -2,9 +2,9 @@
 	"format": 1,
 	"id": "hxraira.view-raw",
 	"name": "View Raw",
-	"description": "Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.",
+	"description": "Lets you check a message's raw text, IDs, timestamps, and JSON from the long-press menu.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"icon": "EyeIcon",
 	"dependencies": {
 		"valenced.api": {

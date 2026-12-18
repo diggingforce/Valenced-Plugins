@@ -12,12 +12,13 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 
 ## Plugins
 
-| Plugin               | ID                             | What it does                                                                                                    |
-| -------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Split Large Messages | `hxraira.split-large-messages` | Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact. |
-| FixEmbeds            | `hxraira.fix-embeds`           | Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to embed-friendly domains on send.    |
-| View Raw              | `hxraira.view-raw`              | Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.                              |
-| Relationship Notifier | `hxraira.relationship-notifier` | Notifies you and keeps a local log when someone unfriends you, removes you from a server, or leaves a group DM.       |
+| Plugin                | What it does                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Split Large Messages  | Breaks long messages into smaller parts when you go over Discord's character limit, without breaking codeblocks.    |
+| FixEmbeds             | Swaps Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to working embed domains before you send them. |
+| View Raw              | Lets you check a message's raw text, IDs, timestamps, and JSON from the long-press menu.                            |
+| Relationship Notifier | Tells you when someone unfriends you, kicks you from a server, or leaves a group DM, and saves a local history.     |
+| Purge                 | Bulk-deletes your own recent messages with `/purge`, paced with random delays and cooldowns.                        |
 
 ## Build from source
 

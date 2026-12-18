@@ -2,9 +2,9 @@
 	"format": 1,
 	"id": "hxraira.fix-embeds",
 	"name": "FixEmbeds",
-	"description": "Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to embed-friendly domains when sending messages.",
+	"description": "Swaps Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to working embed domains before you send them.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"icon": "LinkIcon",
 	"dependencies": {
 		"valenced.api": {
