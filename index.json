@@ -5,11 +5,11 @@
   "plugins": {
     "hxraira.fix-embeds": {
       "name": "FixEmbeds",
-      "description": "Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to embed-friendly domains when sending messages.",
+      "description": "Swaps Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to working embed domains before you send them.",
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "LinkIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -37,16 +37,53 @@
               "version": "*"
             }
           }
+        },
+        "1.0.2": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.fix-embeds@1.0.2.zip",
+          "sha256": "8b6e9d47732154343718792673afe57fb529d4c6cfdb25a3bd8e54ebbc497393",
+          "size": 15024,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "hxraira.purge": {
+      "name": "Purge",
+      "description": "Bulk-deletes your own recent messages with /purge, paced with random delays and cooldowns.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "TrashIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.purge@1.0.0.zip",
+          "sha256": "8b6109ee769668782866e60aae5cc787efb72341bd37324cb8dde4b68102228a",
+          "size": 17478,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
         }
       }
     },
     "hxraira.relationship-notifier": {
       "name": "Relationship Notifier",
-      "description": "Notifies you and keeps a local log when someone unfriends you, removes you from a server, or leaves a group DM.",
+      "description": "Tells you when someone unfriends you, kicks you from a server, or leaves a group DM, and saves a local history.",
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "BellIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -74,16 +111,29 @@
               "version": "*"
             }
           }
+        },
+        "1.0.2": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.relationship-notifier@1.0.2.zip",
+          "sha256": "28d8a43433b112410aac7988859c5b23c79e3817328278bf3a5f647078b548df",
+          "size": 15778,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
         }
       }
     },
     "hxraira.split-large-messages": {
       "name": "Split Large Messages",
-      "description": "Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact.",
+      "description": "Breaks long messages into smaller parts when you go over Discord's character limit, without breaking codeblocks.",
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "ChatDotsIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -111,16 +161,29 @@
               "version": "*"
             }
           }
+        },
+        "1.0.2": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.split-large-messages@1.0.2.zip",
+          "sha256": "4dfbd75b8631d4870da5f501026936f284a653a590d6cbdd71da877fa7dda463",
+          "size": 15602,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
         }
       }
     },
     "hxraira.view-raw": {
       "name": "View Raw",
-      "description": "Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.",
+      "description": "Lets you check a message's raw text, IDs, timestamps, and JSON from the long-press menu.",
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "EyeIcon",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.0.4"
       },
       "versions": {
         "1.0.0": {
@@ -166,6 +229,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.3.zip",
           "sha256": "1c5749c102a09eda28c93d5eabee57b27cd5e7c4c66bfde21b580da6045c8922",
           "size": 16799,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.4": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.view-raw@1.0.4.zip",
+          "sha256": "bd40c6bc86d4757a4ab5fbdca462a900c074736a25b192da492015d3ed927899",
+          "size": 16803,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
