@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hxraira.view-raw",
+	"name": "View Raw",
+	"description": "Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.",
+	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+	"version": "1.0.0",
+	"icon": "TextIcon",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}

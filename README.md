@@ -15,6 +15,8 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 | Plugin               | ID                             | What it does                                                                                                    |
 | -------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Split Large Messages | `hxraira.split-large-messages` | Splits messages over the character limit into multiple messages while keeping paragraphs and codeblocks intact. |
+| FixEmbeds            | `hxraira.fix-embeds`           | Rewrites X/Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to embed-friendly domains on send.    |
+| View Raw             | `hxraira.view-raw`             | Inspect raw markdown, snowflake timestamps, IDs, and message JSON from the message menu.                        |
 
 ## Build from source
 
