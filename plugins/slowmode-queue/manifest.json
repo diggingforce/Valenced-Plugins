@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hxraira.slowmode-queue",
+	"name": "Slowmode Queue",
+	"description": "Queue messages during channel slowmode and send them automatically when the timer ends.",
+	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+	"version": "1.0.0",
+	"icon": "ClockWarningIcon",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}

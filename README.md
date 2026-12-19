@@ -22,6 +22,7 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 | YouBar Voice          | Control your voice call right from the You Bar with mute, deafen, soundboard, and disconnect buttons.               |
 | Pin Plugins           | Pin plugins to the top of the Valenced plugins list.                                                                |
 | Landsat Text          | Spell words with NASA Landsat satellite images using `/landsat`.                                                    |
+| Slowmode Queue        | Queue messages during channel slowmode and send them automatically when the timer ends.                             |
 
 ## Build from source
 
