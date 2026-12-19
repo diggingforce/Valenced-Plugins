@@ -4,7 +4,7 @@
 	"name": "YouBar Voice",
 	"description": "Control your voice call right from the You Bar with mute, deafen, soundboard, and disconnect buttons.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"icon": "PhoneCallIcon",
 	"dependencies": {
 		"valenced.api": {
