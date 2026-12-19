@@ -53,6 +53,30 @@
         }
       }
     },
+    "hxraira.landsat-text": {
+      "name": "Landsat Text",
+      "description": "Spell words with NASA Landsat satellite images using /landsat.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "GlobeEarthIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.landsat-text@1.0.0.zip",
+          "sha256": "b9197229b03004cb92c19c0b339a352f4f696a6ae7893990546b56d92849ae61",
+          "size": 23239,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hxraira.pin-plugins": {
       "name": "Pin Plugins",
       "description": "Pin plugins to the top of the Valenced plugins list.",
