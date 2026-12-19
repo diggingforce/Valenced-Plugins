@@ -59,7 +59,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "PinIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -79,6 +79,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.pin-plugins@1.0.1.zip",
           "sha256": "f16e893542025290ca7cda822b274374b9cda693573ae1e236706a47c62c0acd",
           "size": 15960,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.pin-plugins@1.0.2.zip",
+          "sha256": "cf38b9772daefe95895ce6b877b80d88ffe8c0cabb7dab34d89c3454b6a48019",
+          "size": 16324,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
