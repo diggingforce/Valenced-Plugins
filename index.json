@@ -385,7 +385,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "PhoneCallIcon",
       "channels": {
-        "latest": "1.0.1"
+        "latest": "1.0.2"
       },
       "versions": {
         "1.0.0": {
@@ -405,6 +405,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.youbar-voice@1.0.1.zip",
           "sha256": "7e6d414ad7a444498f018d5a4ad7a0cd646e27593d01398083c8e168e9234a6d",
           "size": 16009,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.2": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.youbar-voice@1.0.2.zip",
+          "sha256": "bb40cc51a2ffba3481c99d8c49f6ee65a141fe0f6642d1b0664c250f6079bc8b",
+          "size": 16096,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
