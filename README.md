@@ -21,6 +21,7 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 | Purge                 | Bulk-deletes your own recent messages with `/purge`, paced with random delays and cooldowns.                        |
 | YouBar Voice          | Control your voice call right from the You Bar with mute, deafen, soundboard, and disconnect buttons.               |
 | Pin Plugins           | Pin plugins to the top of the Valenced plugins list.                                                                |
+| Landsat Text          | Spell words with NASA Landsat satellite images using `/landsat`.                                                    |
 
 ## Build from source
 
