@@ -240,6 +240,30 @@
         }
       }
     },
+    "hxraira.slowmode-queue": {
+      "name": "Slowmode Queue",
+      "description": "Queue messages during channel slowmode and send them automatically when the timer ends.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "ClockWarningIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.slowmode-queue@1.0.0.zip",
+          "sha256": "db21386fbcd6c7d4f886bcbe4d372e707b9883aaaec1c2dffece359c1747d1bf",
+          "size": 18229,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hxraira.split-large-messages": {
       "name": "Split Large Messages",
       "description": "Breaks long messages into smaller parts when you go over Discord's character limit, without breaking codeblocks.",
