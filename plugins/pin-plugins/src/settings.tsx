@@ -1,9 +1,14 @@
 import Page from '@valenced/components/Page'
 import TableRowAssetIcon from '@valenced/components/TableRowAssetIcon'
 import { Design } from '@valenced/discord/design'
-import { pList } from '@valenced/plugins/_'
 import { ScrollView, View } from 'react-native'
-import { movePinnedId, normalizeSettings, togglePinnedId } from './types'
+import {
+	getPluginMeta,
+	movePinnedId,
+	normalizeSettings,
+	togglePinnedId,
+	updatePinnedMeta,
+} from './types'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
 import type { Settings } from './types'
@@ -23,22 +28,14 @@ export default function SettingsComponent({ api }: SettingsProps) {
 		storage.use() as Partial<Settings> | undefined,
 	)
 
-	const pinnedEntries = settings.pinnedIds
-		.map(id => {
-			const plugin = pList.get(id)
-			if (!plugin) return null
-			return {
-				id,
-				name: plugin.manifest.name || id,
-				icon: plugin.manifest.icon,
-			}
-		})
-		.filter(
-			(
-				entry,
-			): entry is { id: string; name: string; icon: string | undefined } =>
-				entry !== null,
-		)
+	const pinnedEntries = settings.pinnedIds.map(id => {
+		const meta = getPluginMeta(id, settings.pinnedMeta)
+		return {
+			id,
+			name: meta.name,
+			icon: meta.icon,
+		}
+	})
 
 	const renderIcon = (icon?: string) => {
 		if (PluginIcon) {
@@ -132,11 +129,18 @@ export default function SettingsComponent({ api }: SettingsProps) {
 												size="sm"
 												variant="destructive"
 												onPress={() => {
+													const nextIds = togglePinnedId(
+														settings.pinnedIds,
+														entry.id,
+													)
+													const nextMeta = updatePinnedMeta(
+														settings.pinnedMeta,
+														entry.id,
+														false,
+													)
 													void storage.set({
-														pinnedIds: togglePinnedId(
-															settings.pinnedIds,
-															entry.id,
-														),
+														pinnedIds: nextIds,
+														pinnedMeta: nextMeta,
 													})
 												}}
 											/>

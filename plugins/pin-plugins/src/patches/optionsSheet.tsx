@@ -9,7 +9,12 @@ import { Stores } from '@valenced/discord/flux'
 import { before } from '@valenced/patcher'
 import { cloneElement, createElement, isValidElement } from 'react'
 import { Text, View } from 'react-native'
-import { normalizeSettings, togglePinnedId } from '../types'
+import {
+	normalizeSettings,
+	rememberPluginMeta,
+	togglePinnedId,
+	updatePinnedMeta,
+} from '../types'
 import type { JsonStorage } from '@valenced/json-storage'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
@@ -25,6 +30,7 @@ interface PluginLike {
 	manifest?: {
 		id?: string
 		name?: string
+		icon?: string
 	}
 }
 
@@ -291,18 +297,23 @@ function getActionsWrapper(
 		if (!pluginId) return tree
 
 		const pluginName = plugin?.manifest?.name || pluginId
+		const pluginIcon = plugin?.manifest?.icon
+		rememberPluginMeta(pluginId, pluginName, pluginIcon)
 		const isPinned = settings.pinnedIds.includes(pluginId)
 		const onToggle = () => {
 			const latest = normalizeSettings(
 				storage.cache as Partial<Settings> | undefined,
 			)
 			const nextIds = togglePinnedId(latest.pinnedIds, pluginId)
-			void storage.set({ pinnedIds: nextIds })
-			showToast(
-				nextIds.includes(pluginId)
-					? `Pinned ${pluginName}`
-					: `Unpinned ${pluginName}`,
+			const nowPinned = nextIds.includes(pluginId)
+			const nextMeta = updatePinnedMeta(
+				latest.pinnedMeta,
+				pluginId,
+				nowPinned,
+				{ name: pluginName, icon: pluginIcon },
 			)
+			void storage.set({ pinnedIds: nextIds, pinnedMeta: nextMeta })
+			showToast(nowPinned ? `Pinned ${pluginName}` : `Unpinned ${pluginName}`)
 		}
 
 		return injectIntoActionsTree(tree, isPinned, onToggle).node

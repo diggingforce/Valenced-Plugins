@@ -3,20 +3,19 @@ import { Tokens } from '@valenced/discord/common/tokens'
 import { Stores } from '@valenced/discord/flux'
 import { FlashList } from '@valenced/externals/shopify'
 import { instead } from '@valenced/patcher'
-import { pList } from '@valenced/plugins/_'
 import { Image, View } from 'react-native'
-import { normalizeSettings } from '../types'
+import { normalizeSettings, rememberPluginMeta } from '../types'
 import type { PluginApi } from '@valenced/plugins/types'
 import type { ReactNode } from 'react'
 import type { Settings } from '../types'
 
-function extractInstalledPlugin(
-	item: unknown,
-): { id: string; name: string } | null {
-	if (typeof item === 'string') {
-		const plugin = pList.get(item)
-		return plugin ? { id: item, name: plugin.manifest.name || item } : null
-	}
+interface ExtractedPlugin {
+	id: string
+	name: string
+	icon?: string
+}
+
+function extractInstalledPlugin(item: unknown): ExtractedPlugin | null {
 	if (Array.isArray(item)) {
 		for (const part of item) {
 			const found = extractInstalledPlugin(part)
@@ -27,36 +26,45 @@ function extractInstalledPlugin(
 	if (!item || typeof item !== 'object') return null
 
 	const rec = item as {
-		id?: unknown
-		pluginId?: unknown
-		manifest?: { id?: unknown; name?: unknown }
-		plugin?: { id?: unknown; manifest?: { id?: unknown; name?: unknown } }
-		item?: { id?: unknown; manifest?: { id?: unknown; name?: unknown } }
+		manifest?: { id?: unknown; name?: unknown; icon?: unknown }
+		lifecycles?: unknown
+		SettingsComponent?: unknown
+		startedLate?: unknown
+		errors?: unknown
+		disable?: unknown
+		plugin?: unknown
+		item?: unknown
+		versions?: unknown
+		channels?: unknown
+		repository?: unknown
 	}
 
-	const idCandidates = [
-		rec.manifest?.id,
-		rec.plugin?.manifest?.id,
-		rec.plugin?.id,
-		rec.item?.manifest?.id,
-		rec.item?.id,
-		rec.pluginId,
-		rec.id,
-	]
-
-	for (const candidate of idCandidates) {
-		if (typeof candidate !== 'string') continue
-		const installed = pList.get(candidate)
-		if (!installed) continue
-
-		// Skip Browse Plugins repository listings; keep installed plugin items.
-		const looksLikeBrowseListing =
-			'versions' in rec || 'channels' in rec || 'repository' in rec
-		if (!looksLikeBrowseListing) {
-			return { id: candidate, name: installed.manifest.name || candidate }
-		}
+	// Skip Browse Plugins repository listings.
+	if ('versions' in rec || 'channels' in rec || 'repository' in rec) {
+		return null
 	}
 
+	if (
+		typeof rec.manifest?.id === 'string' &&
+		('lifecycles' in rec ||
+			'errors' in rec ||
+			'startedLate' in rec ||
+			'SettingsComponent' in rec ||
+			'disable' in rec)
+	) {
+		const id = rec.manifest.id
+		const name =
+			typeof rec.manifest.name === 'string' && rec.manifest.name
+				? rec.manifest.name
+				: id
+		const icon =
+			typeof rec.manifest.icon === 'string' ? rec.manifest.icon : undefined
+		rememberPluginMeta(id, name, icon)
+		return { id, name, icon }
+	}
+
+	if (rec.plugin) return extractInstalledPlugin(rec.plugin)
+	if (rec.item) return extractInstalledPlugin(rec.item)
 	return null
 }
 
@@ -223,11 +231,9 @@ export function patchPluginsList(
 				return Reflect.apply(orig, this, [nextProps, args[1]])
 			},
 		),
+		storage.subscribe(refreshList),
+		refreshList,
 	)
 
-	api.cleanup(storage.subscribe(refreshList))
-
-	try {
-		api.pluginSettings?.claimPlugins(() => false)
-	} catch {}
+	refreshList()
 }
