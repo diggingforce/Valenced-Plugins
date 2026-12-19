@@ -83,7 +83,7 @@ export default function SettingsComponent({
 						<TableSwitchRow
 							icon={<TableRowAssetIcon name="TrashIcon" />}
 							label="Strip Tracking Parameters"
-							subLabel="Remove tracking query params like igsh, s, t, and utm tags from fixed links."
+							subLabel="Remove tracking query parameters from fixed links."
 							value={settings.stripTracking}
 							onValueChange={stripTracking => {
 								void storage.set({ ...settings, stripTracking }, true)

@@ -110,7 +110,6 @@ function findButtonShell(node: ReactNode): ButtonShell | null {
 	return null
 }
 
-// Unwrap fragments when another You Bar plugin ran before us.
 function extractButtonShell(node: ReactNode): ButtonShell {
 	return (
 		findButtonShell(node) ?? {
@@ -120,7 +119,6 @@ function extractButtonShell(node: ReactNode): ButtonShell {
 	)
 }
 
-// Hide only Discord's bell button so other You Bar plugins keep their buttons.
 function stripNotificationButton(node: ReactNode): ReactNode {
 	if (Array.isArray(node)) {
 		return node.map(stripNotificationButton)
@@ -236,8 +234,6 @@ export function patchYouBar(
 		if (patchedNotif || typeof target?.type !== 'function') return
 		patchedNotif = true
 
-		// Run in an after hook so plugins using `instead` (like YouBar Plus)
-		// always see Discord's original single notification button first.
 		cleanup(
 			after(
 				target,
@@ -246,7 +242,7 @@ export function patchYouBar(
 					if (res == null) return res
 					return <YouBarVoiceSlot original={res} storage={storage} />
 				},
-				{ priority: 1000 }, // HookPriority.HIGHEST
+				{ priority: 1000 },
 			),
 		)
 	}

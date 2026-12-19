@@ -59,28 +59,10 @@ const HOST_RULES: readonly HostRule[] = [
 	},
 ]
 
-const TRACKING_KEYS = new Set([
-	's',
-	't',
-	'si',
-	'igsh',
-	'igshid',
-	'is_from_webapp',
-	'sender_device',
-	'sender_web_id',
-	'_r',
-	'_t',
-	'share_id',
-	'fbclid',
-	'ref',
-	'ref_src',
-	'ref_url',
-	'utm_source',
-	'utm_medium',
-	'utm_campaign',
-	'utm_term',
-	'utm_content',
-])
+const ALLOWED_QUERY_KEYS: Partial<Record<PlatformKey, ReadonlySet<string>>> = {
+	instagram: new Set(['img_index']),
+	reddit: new Set(['context']),
+}
 
 const CODE_SEGMENT_RE = /(```[\s\S]*?```|`[^`\n]+`)/g
 const URL_RE = /https?:\/\/[^\s<>()]+/gi
@@ -142,14 +124,17 @@ function splitTrailingPunctuation(rawUrl: string): [string, string] {
 	return [url, trailing]
 }
 
-function cleanQuery(search: string): string {
+function cleanQuery(search: string, platform: PlatformKey): string {
 	if (!search || search === '?') return ''
+	const allowed = ALLOWED_QUERY_KEYS[platform]
+	if (!allowed) return ''
+
 	const kept: string[] = []
 	for (const part of search.slice(1).split('&')) {
 		if (!part) continue
 		const eq = part.indexOf('=')
 		const key = (eq === -1 ? part : part.slice(0, eq)).toLowerCase()
-		if (!TRACKING_KEYS.has(key) && !key.startsWith('utm_')) {
+		if (allowed.has(key)) {
 			kept.push(part)
 		}
 	}
@@ -199,7 +184,7 @@ function rewriteSingleUrl(rawUrl: string, settings: Settings): string {
 				: ''
 
 		const search = settings.stripTracking
-			? cleanQuery(parsed.search)
+			? cleanQuery(parsed.search, rule.platform)
 			: parsed.search
 
 		return `${parsed.protocol}//${prefix}${targetDomain}${parsed.pathname}${search}${parsed.hash}${trailing}`
