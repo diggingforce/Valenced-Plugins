@@ -9,7 +9,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "LinkIcon",
       "channels": {
-        "latest": "1.0.3"
+        "latest": "1.0.4"
       },
       "versions": {
         "1.0.0": {
@@ -55,6 +55,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.fix-embeds@1.0.3.zip",
           "sha256": "6534c03ba120f86856eaea7efd477dfd377452ddf36bce20189b84b0b5589c7f",
           "size": 14927,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.4": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.fix-embeds@1.0.4.zip",
+          "sha256": "534256f3e6f4b4ed146136f92f10c6ef8b65ce8f71a542ab1fef3757695b9e10",
+          "size": 14930,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
