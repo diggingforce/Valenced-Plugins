@@ -27,7 +27,12 @@ export const PLATFORMS: readonly PlatformMeta[] = [
 	{
 		key: 'instagram',
 		label: 'Instagram',
-		presets: ['kkinstagram.com', 'vxinstagram.com', 'ddinstagram.com'],
+		presets: [
+			'kkinstagram.com',
+			'vxinstagram.com',
+			'ddinstagram.com',
+			'uuinstagram.com',
+		],
 	},
 	{
 		key: 'tiktok',
