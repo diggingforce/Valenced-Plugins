@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hxraira.mutual-group-dms",
+	"name": "Mutual Group DMs",
+	"description": "See group DMs you share with someone on their profile.",
+	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+	"version": "1.0.0",
+	"icon": "GroupIcon",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
