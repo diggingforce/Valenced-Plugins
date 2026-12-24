@@ -17,6 +17,52 @@ interface MessageActions {
 	receiveMessage: unknown
 }
 
+function safeInstead<
+	T extends object,
+	K extends keyof T,
+	Fn extends (...args: never[]) => unknown = T[K] extends (
+		...args: infer A
+	) => infer R
+		? (...args: A) => R
+		: (...args: unknown[]) => unknown,
+>(
+	target: T,
+	key: K,
+	hook: (this: unknown, args: Parameters<Fn>, orig: Fn) => ReturnType<Fn>,
+): () => void {
+	try {
+		return instead(target as never, key as never, hook as never)
+	} catch {
+		const orig = target[key] as unknown as Fn
+		if (typeof orig !== 'function') return () => {}
+		const wrapped = function (this: unknown, ...args: Parameters<Fn>) {
+			return hook.call(this, args, orig)
+		}
+		try {
+			Object.defineProperty(target, key, {
+				value: wrapped,
+				writable: true,
+				configurable: true,
+				enumerable: true,
+			})
+		} catch {
+			return () => {}
+		}
+		return () => {
+			try {
+				if (target[key] === (wrapped as unknown)) {
+					Object.defineProperty(target, key, {
+						value: orig,
+						writable: true,
+						configurable: true,
+						enumerable: true,
+					})
+				}
+			} catch {}
+		}
+	}
+}
+
 export default plugin<{ jsonStorage: Settings }>({
 	jsonStorage: {
 		load: true,
@@ -30,7 +76,7 @@ export default plugin<{ jsonStorage: Settings }>({
 				withProps<MessageActions>('sendMessage', 'receiveMessage'),
 				messages => {
 					cleanup(
-						instead(messages, 'sendMessage', function (args, orig) {
+						safeInstead(messages, 'sendMessage', function (args, orig) {
 							try {
 								const settings = normalizeSettings(
 									jsonStorage.cache as Partial<Settings> | undefined,

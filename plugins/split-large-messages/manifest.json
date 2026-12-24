@@ -4,7 +4,7 @@
 	"name": "Split Large Messages",
 	"description": "Breaks long messages into smaller parts when you go over Discord's character limit, without breaking codeblocks.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"icon": "ChatDotsIcon",
 	"dependencies": {
 		"valenced.api": {

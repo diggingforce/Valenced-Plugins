@@ -4,7 +4,7 @@
 	"name": "FixEmbeds",
 	"description": "Swaps Twitter, Instagram, TikTok, Reddit, Bluesky, and Threads links to working embed domains before you send them.",
 	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"icon": "LinkIcon",
 	"dependencies": {
 		"valenced.api": {
