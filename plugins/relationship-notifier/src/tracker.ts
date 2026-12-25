@@ -1,17 +1,16 @@
-import { ToastActionCreators } from '@valenced/discord/actions'
 import { onFluxEventDispatched, Stores } from '@valenced/discord/flux'
 import { getModules } from '@valenced/modules/finders'
 import { withProps } from '@valenced/modules/finders/filters'
 import { before } from '@valenced/patcher'
 import {
 	appendEvent,
-	formatEventMessage,
+	getGroupIconUrl,
 	getGuildIconUrl,
 	getUserAvatarUrl,
 	normalizeSettings,
 } from './log'
-import type { JsonStorage } from '@valenced/json-storage'
-import type { PluginApi } from '@valenced/plugins/types'
+import { initNotifications, notifyRelationshipEvent } from './notify'
+import type { PluginApiWithToasts } from './notify'
 import type {
 	RelationshipEvent,
 	RelationshipEventKind,
@@ -36,6 +35,7 @@ interface ChannelLike {
 	id?: string
 	type?: number
 	name?: string
+	icon?: string
 	recipients?: string[]
 	rawRecipients?: UserLike[]
 }
@@ -52,6 +52,7 @@ interface GuildStoreLike {
 
 interface ChannelStoreLike {
 	getChannel?: (id: string) => ChannelLike | undefined
+	getMutablePrivateChannels?: () => Record<string, ChannelLike> | undefined
 }
 
 interface RelationshipStoreLike {
@@ -128,23 +129,18 @@ function getGroupName(
 		: `Group (${channelId})`
 }
 
-function showToast(text: string): void {
-	try {
-		ToastActionCreators.open(`rel-notifier-${Date.now()}`, { text })
-	} catch {}
-}
+export function startTracking(api: PluginApiWithToasts): void {
+	const { cleanup, jsonStorage: storage } = api
 
-export function startTracking(
-	cleanup: PluginApi<{ jsonStorage: Settings }>['cleanup'],
-	storage: JsonStorage<Settings>,
-): void {
+	initNotifications(cleanup)
+
 	const manualFriends = new Map<string, number>()
 	const manualGuilds = new Map<string, number>()
 	const manualGroups = new Map<string, number>()
 	const manualKicks = new Map<string, number>()
 
 	const guildCache = new Map<string, { name: string; icon?: string }>()
-	const groupCache = new Map<string, string>()
+	const groupCache = new Map<string, { name: string; icon?: string }>()
 
 	const markManual = (map: Map<string, number>, key: string | undefined) => {
 		if (!key) return
@@ -162,19 +158,36 @@ export function startTracking(
 		return Date.now() <= until
 	}
 
-	const seedGuildCache = () => {
+	const seedCaches = () => {
 		try {
-			const store = Stores?.GuildStore as unknown as GuildStoreLike | undefined
-			const guilds = store?.getGuilds?.()
-			if (!guilds) return
-			for (const [id, guild] of Object.entries(guilds)) {
-				if (guild?.name) {
-					guildCache.set(id, { name: guild.name, icon: guild.icon })
+			const guildStore = Stores?.GuildStore as unknown as
+				| GuildStoreLike
+				| undefined
+			const guilds = guildStore?.getGuilds?.()
+			if (guilds) {
+				for (const [id, guild] of Object.entries(guilds)) {
+					if (guild?.name) {
+						guildCache.set(id, { name: guild.name, icon: guild.icon })
+					}
+				}
+			}
+		} catch {}
+
+		try {
+			const chStore = Stores?.ChannelStore as unknown as
+				| ChannelStoreLike
+				| undefined
+			const priv = chStore?.getMutablePrivateChannels?.()
+			if (priv) {
+				for (const [id, ch] of Object.entries(priv)) {
+					if (ch?.type === GROUP_DM_TYPE) {
+						groupCache.set(id, { name: getGroupName(ch, id), icon: ch.icon })
+					}
 				}
 			}
 		} catch {}
 	}
-	seedGuildCache()
+	seedCaches()
 
 	const recordEvent = (
 		kind: RelationshipEventKind,
@@ -197,15 +210,12 @@ export function startTracking(
 			timestamp: Date.now(),
 		}
 
-		if (settings.showToasts) {
-			showToast(formatEventMessage(event))
-		}
+		notifyRelationshipEvent(event, settings, api)
 
 		const nextHistory = appendEvent(settings.history, event)
 		void storage.set({ ...settings, history: nextHistory }, true)
 	}
 
-	// Track self-initiated removals to avoid false alerts
 	cleanup(
 		getModules(
 			withProps<RelationshipActions>('removeRelationship', 'addRelationship'),
@@ -284,7 +294,25 @@ export function startTracking(
 				try {
 					const ch = payload.channel
 					if (ch?.id && ch.type === GROUP_DM_TYPE) {
-						groupCache.set(ch.id, getGroupName(ch, ch.id))
+						groupCache.set(ch.id, {
+							name: getGroupName(ch, ch.id),
+							icon: ch.icon,
+						})
+					}
+				} catch {}
+				return payload
+			},
+		),
+		onFluxEventDispatched<{ channel?: ChannelLike }>(
+			'CHANNEL_UPDATE',
+			payload => {
+				try {
+					const ch = payload.channel
+					if (ch?.id && ch.type === GROUP_DM_TYPE) {
+						groupCache.set(ch.id, {
+							name: getGroupName(ch, ch.id),
+							icon: ch.icon,
+						})
 					}
 				} catch {}
 				return payload
@@ -369,10 +397,15 @@ export function startTracking(
 						| ChannelStoreLike
 						| undefined
 					const live = chStore?.getChannel?.(ch.id)
-					const name = groupCache.get(ch.id) ?? getGroupName(live ?? ch, ch.id)
+					const cached = groupCache.get(ch.id)
+					const name = cached?.name ?? getGroupName(live ?? ch, ch.id)
+					const icon = getGroupIconUrl(
+						ch.id,
+						live?.icon ?? ch.icon ?? cached?.icon,
+					)
 
 					groupCache.delete(ch.id)
-					recordEvent('group_removed', ch.id, name)
+					recordEvent('group_removed', ch.id, name, undefined, icon)
 				} catch {}
 				return payload
 			},
@@ -404,7 +437,7 @@ export function startTracking(
 					| undefined
 				const channel = chStore?.getChannel?.(channelId)
 				const groupName =
-					groupCache.get(channelId) ?? getGroupName(channel, channelId)
+					groupCache.get(channelId)?.name ?? getGroupName(channel, channelId)
 
 				const fullUser = userStore?.getUser?.(userId) ?? user
 				const label = formatUserLabel(fullUser, userId)

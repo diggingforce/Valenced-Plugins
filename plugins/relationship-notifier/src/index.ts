@@ -1,6 +1,7 @@
 import SettingsComponent from './settings'
 import { startTracking } from './tracker'
 import { DefaultSettings } from './types'
+import type { PluginApiWithToasts } from './notify'
 import type { Settings } from './types'
 
 export default plugin<{ jsonStorage: Settings }>({
@@ -8,8 +9,8 @@ export default plugin<{ jsonStorage: Settings }>({
 		load: true,
 		default: DefaultSettings,
 	},
-	start({ cleanup, jsonStorage }) {
-		startTracking(cleanup, jsonStorage)
+	start(api) {
+		startTracking(api as PluginApiWithToasts)
 	},
 	SettingsComponent,
 })

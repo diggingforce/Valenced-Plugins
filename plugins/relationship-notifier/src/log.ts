@@ -1,15 +1,43 @@
-import { DefaultSettings, MAX_HISTORY } from './types'
+import { DefaultSettings, MAX_HISTORY, TOAST_DURATION_STEPS } from './types'
 import type {
+	AlertStyle,
 	RelationshipEvent,
 	RelationshipEventKind,
 	Settings,
 } from './types'
 
+function normalizeAlertStyle(raw: Partial<Settings> | undefined): AlertStyle {
+	if (
+		raw?.alertStyle === 'discord' ||
+		raw?.alertStyle === 'toast' ||
+		raw?.alertStyle === 'off'
+	) {
+		return raw.alertStyle
+	}
+	if (raw?.showToasts === false) return 'off'
+	return DefaultSettings.alertStyle
+}
+
+function normalizeDuration(value: number | undefined): number {
+	if (typeof value !== 'number' || !Number.isFinite(value)) {
+		return DefaultSettings.toastDurationMs
+	}
+	let best: number = TOAST_DURATION_STEPS[0]
+	for (const step of TOAST_DURATION_STEPS) {
+		if (Math.abs(step - value) < Math.abs(best - value)) {
+			best = step
+		}
+	}
+	return best
+}
+
 export function normalizeSettings(
 	raw: Partial<Settings> | undefined,
 ): Settings {
 	return {
-		showToasts: raw?.showToasts ?? DefaultSettings.showToasts,
+		alertStyle: normalizeAlertStyle(raw),
+		playSound: raw?.playSound ?? DefaultSettings.playSound,
+		toastDurationMs: normalizeDuration(raw?.toastDurationMs),
 		notifyFriendRemoved:
 			raw?.notifyFriendRemoved ?? DefaultSettings.notifyFriendRemoved,
 		notifyRequestCanceled:
@@ -39,6 +67,29 @@ export function formatEventMessage(event: RelationshipEvent): string {
 				? `${event.name} left ${event.detail}`
 				: `${event.name} left a group DM`
 	}
+}
+
+export function formatEventSubtitle(event: RelationshipEvent): string {
+	switch (event.kind) {
+		case 'friend_removed':
+			return 'Removed you as a friend'
+		case 'request_canceled':
+			return 'Canceled their friend request'
+		case 'guild_removed':
+			return 'Removed you from this server'
+		case 'group_removed':
+			return 'Removed you from this group DM'
+		case 'group_member_left':
+			return event.detail ? `Left ${event.detail}` : 'Left a group DM'
+	}
+}
+
+export function isUserEvent(kind: RelationshipEventKind): boolean {
+	return (
+		kind === 'friend_removed' ||
+		kind === 'request_canceled' ||
+		kind === 'group_member_left'
+	)
 }
 
 export function getEventIconName(kind: RelationshipEventKind): string {
@@ -93,4 +144,12 @@ export function getGuildIconUrl(
 	if (!guildId || !iconHash) return undefined
 	const ext = iconHash.startsWith('a_') ? 'gif' : 'png'
 	return `https://cdn.discordapp.com/icons/${guildId}/${iconHash}.${ext}?size=64`
+}
+
+export function getGroupIconUrl(
+	channelId: string | undefined,
+	iconHash: string | undefined,
+): string | undefined {
+	if (!channelId || !iconHash) return undefined
+	return `https://cdn.discordapp.com/channel-icons/${channelId}/${iconHash}.png?size=64`
 }

@@ -5,23 +5,27 @@ import {
 	ToastActionCreators,
 } from '@valenced/discord/actions'
 import { Design } from '@valenced/discord/design'
-import { Clipboard } from '@valenced/externals/react-native-clipboard'
 import { Image, ScrollView, View } from 'react-native'
 import {
 	formatEventMessage,
 	formatRelativeTime,
 	getEventIconName,
+	isUserEvent,
 	normalizeSettings,
 } from './log'
+import { openEventTarget } from './notify'
+import { TOAST_DURATION_STEPS } from './types'
 import type { PluginSettingsComponent } from '@valenced/plugins/types'
 import type { ComponentProps } from 'react'
-import type { Settings } from './types'
+import type { AlertStyle, Settings } from './types'
 
 const {
 	AlertActionButton,
 	AlertModal,
 	Button,
 	Stack,
+	TableRadioGroup,
+	TableRadioRow,
 	TableRow,
 	TableRowGroup,
 	TableSwitchRow,
@@ -33,10 +37,64 @@ type SettingsProps = ComponentProps<
 
 const CLEAR_ALERT_KEY = 'hxraira-relationship-notifier-clear'
 
-function showToast(text: string): void {
+function showQuickToast(text: string): void {
 	try {
 		ToastActionCreators.open(`rel-notifier-ui-${Date.now()}`, { text })
 	} catch {}
+}
+
+interface StepperRowProps {
+	label: string
+	subLabel?: string
+	steps: readonly number[]
+	value: number
+	format: (value: number) => string
+	onChange: (value: number) => void
+}
+
+function StepperRow({
+	label,
+	subLabel,
+	steps,
+	value,
+	format,
+	onChange,
+}: StepperRowProps) {
+	let idx = steps.indexOf(value)
+	if (idx === -1) {
+		idx = 0
+		for (let i = 1; i < steps.length; i++) {
+			if (Math.abs(steps[i] - value) < Math.abs(steps[idx] - value)) {
+				idx = i
+			}
+		}
+	}
+
+	return (
+		<TableRow
+			label={label}
+			subLabel={subLabel}
+			trailing={
+				<View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+					<Button
+						text="-"
+						size="sm"
+						variant="secondary"
+						disabled={idx <= 0}
+						onPress={() => onChange(steps[idx - 1])}
+					/>
+					<TableRow.TrailingText text={format(steps[idx])} />
+					<Button
+						text="+"
+						size="sm"
+						variant="secondary"
+						disabled={idx >= steps.length - 1}
+						onPress={() => onChange(steps[idx + 1])}
+					/>
+				</View>
+			}
+		/>
+	)
 }
 
 export default function SettingsComponent({
@@ -64,7 +122,7 @@ export default function SettingsComponent({
 						onPress={() => {
 							AlertActionCreators.dismissAlert(CLEAR_ALERT_KEY)
 							update({ history: [] })
-							showToast('Cleared relationship history')
+							showQuickToast('Cleared relationship history')
 						}}
 					/>,
 					<AlertActionButton
@@ -85,15 +143,53 @@ export default function SettingsComponent({
 				contentContainerStyle={{ paddingBottom: 36 }}
 			>
 				<Stack spacing={20}>
-					<TableRowGroup title="General" hasIcons>
-						<TableSwitchRow
-							icon={<TableRowAssetIcon name="BellIcon" />}
-							label="Show Toasts"
-							subLabel="Pop up a brief toast when an event happens. Events are still logged when off."
-							value={settings.showToasts}
-							onValueChange={showToasts => update({ showToasts })}
+					<TableRadioGroup
+						title="Alert Style"
+						defaultValue={settings.alertStyle}
+						onChange={(value: string) => {
+							if (value === 'discord' || value === 'toast' || value === 'off') {
+								update({ alertStyle: value as AlertStyle })
+							}
+						}}
+					>
+						<TableRadioRow
+							label="Discord Notification"
+							subLabel="Native Discord banner at the top of the screen."
+							value="discord"
 						/>
-					</TableRowGroup>
+						<TableRadioRow
+							label="Toast"
+							subLabel="Compact pop-up toast alert."
+							value="toast"
+						/>
+						<TableRadioRow
+							label="Off"
+							subLabel="Do not show alerts. Events are still saved in history."
+							value="off"
+						/>
+					</TableRadioGroup>
+
+					{settings.alertStyle !== 'off' && (
+						<TableRowGroup title="Alert Options" hasIcons>
+							<TableSwitchRow
+								icon={<TableRowAssetIcon name="BellIcon" />}
+								label="Play Sound"
+								subLabel="Play Discord's notification sound when an alert appears."
+								value={settings.playSound}
+								onValueChange={playSound => update({ playSound })}
+							/>
+							{settings.alertStyle === 'toast' && (
+								<StepperRow
+									label="Toast Duration"
+									subLabel="How long toast alerts stay on screen."
+									steps={TOAST_DURATION_STEPS}
+									value={settings.toastDurationMs}
+									format={v => `${v / 1000}s`}
+									onChange={toastDurationMs => update({ toastDurationMs })}
+								/>
+							)}
+						</TableRowGroup>
+					)}
 
 					<TableRowGroup title="Events to Watch">
 						<TableSwitchRow
@@ -150,7 +246,11 @@ export default function SettingsComponent({
 								<TableRow
 									key={event.id}
 									label={formatEventMessage(event)}
-									subLabel={`${formatRelativeTime(event.timestamp)} • ID: ${event.targetId} (tap to copy)`}
+									subLabel={`${formatRelativeTime(event.timestamp)} • ${
+										isUserEvent(event.kind)
+											? 'Tap to open profile'
+											: `ID: ${event.targetId} (tap to copy)`
+									}`}
 									icon={
 										event.avatarUrl ? (
 											<Image
@@ -161,10 +261,7 @@ export default function SettingsComponent({
 											<TableRowAssetIcon name={getEventIconName(event.kind)} />
 										)
 									}
-									onPress={() => {
-										Clipboard.setString(event.targetId)
-										showToast(`Copied ID ${event.targetId}`)
-									}}
+									onPress={() => openEventTarget(event)}
 								/>
 							))
 						)}

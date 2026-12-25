@@ -5,6 +5,8 @@ export type RelationshipEventKind =
 	| 'group_removed'
 	| 'group_member_left'
 
+export type AlertStyle = 'discord' | 'toast' | 'off'
+
 export interface RelationshipEvent {
 	id: string
 	kind: RelationshipEventKind
@@ -16,7 +18,10 @@ export interface RelationshipEvent {
 }
 
 export interface Settings {
-	showToasts: boolean
+	alertStyle: AlertStyle
+	playSound: boolean
+	toastDurationMs: number
+	showToasts?: boolean
 	notifyFriendRemoved: boolean
 	notifyRequestCanceled: boolean
 	notifyGuildRemoved: boolean
@@ -25,8 +30,12 @@ export interface Settings {
 	history: RelationshipEvent[]
 }
 
+export const TOAST_DURATION_STEPS = [3000, 5000, 8000] as const
+
 export const DefaultSettings: Settings = {
-	showToasts: true,
+	alertStyle: 'discord',
+	playSound: true,
+	toastDurationMs: 5000,
 	notifyFriendRemoved: true,
 	notifyRequestCanceled: false,
 	notifyGuildRemoved: true,
