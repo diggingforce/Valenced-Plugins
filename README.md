@@ -24,6 +24,7 @@ https://diggingforce.github.io/Valenced-Plugins/index.json
 | Landsat Text          | Spell words with NASA Landsat satellite images using `/landsat`.                                                    |
 | Slowmode Queue        | Queue messages during channel slowmode and send them automatically when the timer ends.                             |
 | Mutual Group DMs      | See group DMs you share with someone on their profile.                                                              |
+| Radial Status         | Replaces avatar status dots with colored rings around profile pictures.                                             |
 
 ## Build from source
 

@@ -1,0 +1,20 @@
+{
+	"format": 1,
+	"id": "hxraira.radial-status",
+	"name": "Radial Status",
+	"description": "Replaces avatar status dots with colored rings around profile pictures.",
+	"author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+	"version": "1.0.0",
+	"icon": "UserIcon",
+	"dependencies": {
+		"valenced.api": {
+			"version": ">=1 <2"
+		},
+		"discord": {
+			"version": "*"
+		}
+	},
+	"dist": {
+		"script": "index.js"
+	}
+}
