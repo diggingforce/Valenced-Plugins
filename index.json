@@ -253,6 +253,30 @@
         }
       }
     },
+    "hxraira.radial-status": {
+      "name": "Radial Status",
+      "description": "Replaces avatar status dots with colored rings around profile pictures.",
+      "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
+      "icon": "UserIcon",
+      "channels": {
+        "latest": "1.0.0"
+      },
+      "versions": {
+        "1.0.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.radial-status@1.0.0.zip",
+          "sha256": "20a97b3000a55893498abe5364b0e636502168ccd691e96db46670f0c6a8936b",
+          "size": 15744,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
     "hxraira.relationship-notifier": {
       "name": "Relationship Notifier",
       "description": "Tells you when someone unfriends you, kicks you from a server, or leaves a group DM, and saves a local history.",
