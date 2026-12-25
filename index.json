@@ -259,7 +259,7 @@
       "author": "hxraira <1430642327914938398> (https://github.com/diggingforce \"GitHub\")",
       "icon": "BellIcon",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.1.0"
       },
       "versions": {
         "1.0.0": {
@@ -292,6 +292,19 @@
           "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.relationship-notifier@1.0.2.zip",
           "sha256": "28d8a43433b112410aac7988859c5b23c79e3817328278bf3a5f647078b548df",
           "size": 15778,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.1.0": {
+          "url": "https://diggingforce.github.io/Valenced-Plugins/pool/hxraira.relationship-notifier@1.1.0.zip",
+          "sha256": "bfa7ac3f399b399934001c01ab71e6842118523859f974b770a7ad8c4e69a903",
+          "size": 18918,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
