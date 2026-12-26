@@ -185,8 +185,6 @@ interface RadialStatusRingProps {
 	avatarPx: number
 	status: string | undefined
 	streaming: boolean
-	isMobileOnline: boolean
-	typing: boolean
 }
 
 function RadialStatusRing({
@@ -194,13 +192,10 @@ function RadialStatusRing({
 	avatarPx,
 	status,
 	streaming,
-	isMobileOnline,
-	typing,
 }: RadialStatusRingProps) {
 	const settings = normalizeSettings(
 		storage.use() as Partial<Settings> | undefined,
 	)
-	const badgeStyles = useMobileBadgeStyles()
 
 	const color = getStatusColor(
 		status,
@@ -211,64 +206,97 @@ function RadialStatusRing({
 	if (!color) return null
 
 	const { thickness, outset, ringSize } = getRingMetrics(avatarPx, settings)
-	const showMobile =
-		settings.showMobileIcon &&
-		isMobileOnline &&
-		status === 'online' &&
-		!streaming &&
-		!typing &&
-		avatarPx >= 28
 
-	const mobileAsset = showMobile
-		? (getAssetIdByName('MobilePhoneIcon') ??
-			getAssetIdByName('PhoneIcon') ??
-			null)
-		: null
+	return (
+		<View
+			pointerEvents="none"
+			style={{
+				position: 'absolute',
+				top: -outset,
+				left: -outset,
+				width: ringSize,
+				height: ringSize,
+				borderRadius: ringSize / 2,
+				borderWidth: thickness,
+				borderColor: color,
+			}}
+		/>
+	)
+}
 
+interface RadialMobileBadgeProps {
+	storage: JsonStorage<Settings>
+	avatarPx: number
+	status: string | undefined
+	streaming: boolean
+	isMobileOnline: boolean
+	typing: boolean
+}
+
+function RadialMobileBadge({
+	storage,
+	avatarPx,
+	status,
+	streaming,
+	isMobileOnline,
+	typing,
+}: RadialMobileBadgeProps) {
+	const settings = normalizeSettings(
+		storage.use() as Partial<Settings> | undefined,
+	)
+	const badgeStyles = useMobileBadgeStyles()
+
+	if (
+		!settings.showMobileIcon ||
+		!isMobileOnline ||
+		status !== 'online' ||
+		streaming ||
+		typing ||
+		avatarPx < 28
+	) {
+		return null
+	}
+
+	const color = getStatusColor(
+		status,
+		streaming,
+		settings.showOffline,
+		settings.colorPreset,
+	)
+	if (!color) return null
+
+	const mobileAsset =
+		getAssetIdByName('MobilePhoneIcon') ?? getAssetIdByName('PhoneIcon') ?? null
+	if (mobileAsset == null) return null
+
+	const { outset } = getRingMetrics(avatarPx, settings)
 	const badgeW = avatarPx >= 60 ? 18 : 13
 	const badgeH = avatarPx >= 60 ? 22 : 16
 	const iconSize = avatarPx >= 60 ? 15 : 11
 
 	return (
-		<>
-			<View
-				pointerEvents="none"
+		<View
+			pointerEvents="none"
+			style={[
+				badgeStyles.badge,
+				{
+					right: -Math.max(1, outset - 1),
+					bottom: -Math.max(1, outset - 1),
+					width: badgeW,
+					height: badgeH,
+					borderRadius: 4,
+				},
+			]}
+		>
+			<Image
+				source={mobileAsset}
 				style={{
-					position: 'absolute',
-					top: -outset,
-					left: -outset,
-					width: ringSize,
-					height: ringSize,
-					borderRadius: ringSize / 2,
-					borderWidth: thickness,
-					borderColor: color,
+					width: iconSize,
+					height: iconSize,
+					tintColor: color,
 				}}
 			/>
-			{mobileAsset != null && (
-				<View
-					pointerEvents="none"
-					style={[
-						badgeStyles.badge,
-						{
-							right: -Math.max(1, outset - 1),
-							bottom: -Math.max(1, outset - 1),
-							width: badgeW,
-							height: badgeH,
-							borderRadius: 4,
-						},
-					]}
-				>
-					<Image
-						source={mobileAsset}
-						style={{
-							width: iconSize,
-							height: iconSize,
-							tintColor: color,
-						}}
-					/>
-				</View>
-			)}
-		</>
+		</View>
 	)
 }
 
@@ -338,26 +366,38 @@ export function patchRadialStatus(
 				avatarPx={avatarPx}
 				status={rawStatus}
 				streaming={rawStreaming}
+			/>
+		)
+
+		const mobileBadge = rawMobile ? (
+			<RadialMobileBadge
+				key="hxraira-radial-status-mobile"
+				storage={storage}
+				avatarPx={avatarPx}
+				status={rawStatus}
+				streaming={rawStreaming}
 				isMobileOnline={rawMobile}
 				typing={rawTyping}
 			/>
-		)
+		) : null
 
 		const prevChildren = res.props?.children
 		if (Array.isArray(prevChildren)) {
 			return cloneElement(
 				res as ReactElement<{ children?: ReactNode }>,
 				undefined,
-				...prevChildren,
 				ring,
+				...prevChildren,
+				mobileBadge,
 			)
 		}
 
 		return cloneElement(
 			res as ReactElement<{ children?: ReactNode }>,
 			undefined,
-			prevChildren,
 			ring,
+			prevChildren,
+			mobileBadge,
 		)
 	}
 
