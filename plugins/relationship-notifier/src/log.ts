@@ -153,3 +153,10 @@ export function getGroupIconUrl(
 	if (!channelId || !iconHash) return undefined
 	return `https://cdn.discordapp.com/channel-icons/${channelId}/${iconHash}.png?size=64`
 }
+
+export function getAvatarDecorationUrl(
+	asset: string | undefined,
+): string | undefined {
+	if (!asset) return undefined
+	return `https://cdn.discordapp.com/avatar-decoration-presets/${asset}.png?size=96&passthrough=false`
+}

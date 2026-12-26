@@ -14,6 +14,8 @@ export interface RelationshipEvent {
 	name: string
 	detail?: string
 	avatarUrl?: string
+	avatarDecorationAsset?: string
+	seen?: boolean
 	timestamp: number
 }
 

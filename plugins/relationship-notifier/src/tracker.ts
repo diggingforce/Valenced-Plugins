@@ -9,6 +9,7 @@ import {
 	getUserAvatarUrl,
 	normalizeSettings,
 } from './log'
+import { patchNotificationsTab } from './notificationsTab'
 import { initNotifications, notifyRelationshipEvent } from './notify'
 import type { PluginApiWithToasts } from './notify'
 import type {
@@ -23,6 +24,7 @@ interface UserLike {
 	globalName?: string
 	global_name?: string
 	avatar?: string
+	avatarDecorationData?: { asset?: string } | null
 }
 
 interface GuildLike {
@@ -133,6 +135,7 @@ export function startTracking(api: PluginApiWithToasts): void {
 	const { cleanup, jsonStorage: storage } = api
 
 	initNotifications(cleanup)
+	patchNotificationsTab(cleanup, storage)
 
 	const manualFriends = new Map<string, number>()
 	const manualGuilds = new Map<string, number>()
@@ -195,6 +198,7 @@ export function startTracking(api: PluginApiWithToasts): void {
 		name: string,
 		detail?: string,
 		avatarUrl?: string,
+		avatarDecorationAsset?: string,
 	) => {
 		const settings = normalizeSettings(
 			storage.cache as Partial<Settings> | undefined,
@@ -207,6 +211,8 @@ export function startTracking(api: PluginApiWithToasts): void {
 			name,
 			detail,
 			avatarUrl,
+			avatarDecorationAsset,
+			seen: false,
 			timestamp: Date.now(),
 		}
 
@@ -342,14 +348,29 @@ export function startTracking(api: PluginApiWithToasts): void {
 				const user = userStore?.getUser?.(userId)
 				const label = formatUserLabel(user, userId)
 				const avatar = getUserAvatarUrl(userId, user?.avatar)
+				const decoAsset = user?.avatarDecorationData?.asset
 
 				if (prevType === RELATIONSHIP_FRIEND && settings.notifyFriendRemoved) {
-					recordEvent('friend_removed', userId, label, undefined, avatar)
+					recordEvent(
+						'friend_removed',
+						userId,
+						label,
+						undefined,
+						avatar,
+						decoAsset,
+					)
 				} else if (
 					prevType === RELATIONSHIP_INCOMING_REQUEST &&
 					settings.notifyRequestCanceled
 				) {
-					recordEvent('request_canceled', userId, label, undefined, avatar)
+					recordEvent(
+						'request_canceled',
+						userId,
+						label,
+						undefined,
+						avatar,
+						decoAsset,
+					)
 				}
 			} catch {}
 			return payload
@@ -442,8 +463,16 @@ export function startTracking(api: PluginApiWithToasts): void {
 				const fullUser = userStore?.getUser?.(userId) ?? user
 				const label = formatUserLabel(fullUser, userId)
 				const avatar = getUserAvatarUrl(userId, fullUser?.avatar)
+				const decoAsset = fullUser?.avatarDecorationData?.asset
 
-				recordEvent('group_member_left', userId, label, groupName, avatar)
+				recordEvent(
+					'group_member_left',
+					userId,
+					label,
+					groupName,
+					avatar,
+					decoAsset,
+				)
 			} catch {}
 			return payload
 		}),
