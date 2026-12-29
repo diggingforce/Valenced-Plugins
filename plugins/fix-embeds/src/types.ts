@@ -32,6 +32,7 @@ export const PLATFORMS: readonly PlatformMeta[] = [
 			'vxinstagram.com',
 			'ddinstagram.com',
 			'uuinstagram.com',
+			'oginstagram.com',
 		],
 	},
 	{
